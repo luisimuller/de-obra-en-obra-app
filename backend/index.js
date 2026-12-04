@@ -5,6 +5,7 @@ const usuariosRouter = require("./routes/usuarios");
 const categoriasRouter = require("./routes/categorias");
 const publicacionesRouter = require("./routes/publicaciones");
 const authRouter = require("./routes/auth");
+const busquedasRouter = require("./routes/busquedas");
 const app = express();
 const PORT = 3000;
 
@@ -20,6 +21,7 @@ app.use("/categorias",categoriasRouter);
 app.use("/publicaciones",publicacionesRouter);
 app.use("/auth", authRouter);
 app.use("/uploads", express.static("uploads"));
+app.use("/busquedas", busquedasRouter);
 
 app.listen(PORT, () => {
   console.log(`Servidor corriendo en http://localhost:${PORT}`);

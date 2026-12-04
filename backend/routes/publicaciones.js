@@ -4,11 +4,16 @@ const prisma = require("../prisma-client");
 const verificarToken = require("../middleware/auth");
 const multer = require("multer");
 const path = require("path");
+const { generarAlertas } = require("../services/matching");
 
 const almacenamiento = multer.diskStorage({
   destination: "uploads/",
   filename: (req, file, cb) => {
-    const nombreUnico = Date.now() + "-" + Math.round(Math.random() * 1e9) + path.extname(file.originalname);
+    const nombreUnico =
+      Date.now() +
+      "-" +
+      Math.round(Math.random() * 1e9) +
+      path.extname(file.originalname);
     cb(null, nombreUnico);
   },
 });
@@ -33,7 +38,8 @@ router.post("/", verificarToken, async (req, res) => {
 
     if (!categoriaId || !titulo || !precio || !latitud || !longitud) {
       return res.status(400).json({
-        error: "categoriaId, titulo, precio, latitud y longitud son obligatorios",
+        error:
+          "categoriaId, titulo, precio, latitud y longitud son obligatorios",
       });
     }
 
@@ -53,41 +59,50 @@ router.post("/", verificarToken, async (req, res) => {
           : new Date(Date.now() + 90 * 24 * 60 * 60 * 1000),
       },
     });
-
+    try {
+      await generarAlertas(nuevaPublicacion);
+    } catch (errorAlertas) {
+      console.error("Error al generar alertas:", errorAlertas);
+    }
     res.status(201).json(nuevaPublicacion);
   } catch (error) {
     console.error(error);
     res.status(500).json({ error: "Error al crear la publicación" });
   }
 });
-router.post("/:id/fotos", verificarToken, upload.array("fotos", 5), async (req, res) => {
-  try {
-    const publicacionId = Number(req.params.id);
+router.post(
+  "/:id/fotos",
+  verificarToken,
+  upload.array("fotos", 5),
+  async (req, res) => {
+    try {
+      const publicacionId = Number(req.params.id);
 
-    const fotosCreadas = await Promise.all(
-      req.files.map((archivo, indice) =>
-        prisma.publicacionFoto.create({
-          data: {
-            publicacionId,
-            url: `/uploads/${archivo.filename}`,
-            orden: indice,
-          },
-        })
-      )
-    );
+      const fotosCreadas = await Promise.all(
+        req.files.map((archivo, indice) =>
+          prisma.publicacionFoto.create({
+            data: {
+              publicacionId,
+              url: `/uploads/${archivo.filename}`,
+              orden: indice,
+            },
+          }),
+        ),
+      );
 
-    res.status(201).json(fotosCreadas);
-  } catch (error) {
-    console.error(error);
-    res.status(500).json({ error: "Error al subir las fotos" });
-  }
-});
+      res.status(201).json(fotosCreadas);
+    } catch (error) {
+      console.error(error);
+      res.status(500).json({ error: "Error al subir las fotos" });
+    }
+  },
+);
 
 router.get("/", async (req, res) => {
   try {
     const publicaciones = await prisma.publicacion.findMany({
       include: {
-        vendedor: { select: { id: true, nombre: true, telefono: true }}, 
+        vendedor: { select: { id: true, nombre: true, telefono: true } },
         categoria: true,
         fotos: true,
       },
@@ -106,7 +121,7 @@ router.get("/:id", async (req, res) => {
     const publicacion = await prisma.publicacion.findUnique({
       where: { id },
       include: {
-        vendedor: { select: { id: true, nombre: true, telefono: true }}, 
+        vendedor: { select: { id: true, nombre: true, telefono: true } },
         categoria: true,
         fotos: true,
       },
