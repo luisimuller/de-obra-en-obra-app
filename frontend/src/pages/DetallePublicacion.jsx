@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useParams, useNavigate, Link } from "react-router-dom";
+import { useParams, Link } from "react-router-dom";
 import apiFetch, { API_URL } from "../services/api";
 import { iconoPorCategoria } from "../components/Iconos";
 import "./DetallePublicacion.css";
@@ -9,7 +9,7 @@ function DetallePublicacion() {
   const [publicacion, setPublicacion] = useState(null);
   const [fotoActiva, setFotoActiva] = useState(0);
   const [error, setError] = useState("");
-  const navigate = useNavigate();
+ 
 
   useEffect(() => {
     async function cargarPublicacion() {
@@ -38,11 +38,19 @@ function DetallePublicacion() {
   }
 
   const mensajeWhatsapp = encodeURIComponent(
-    `Hola! Te escribo por "${publicacion.titulo}" que publicaste en De Obra en Obra.`
+    `Hola! Te escribo por "${publicacion.titulo}" que publicaste en De Obra en Obra.`,
   );
-  const telefonoVendedor = publicacion.vendedor.telefono
-    ? publicacion.vendedor.telefono.replace(/\D/g, "")
-    : null;
+  function normalizarTelefonoAR(telefono) {
+    if (!telefono) return null;
+    let numero = telefono.replace(/\D/g, "");
+    if (numero.startsWith("549")) return numero;
+    if (numero.startsWith("54")) numero = numero.slice(2);
+    if (numero.startsWith("0")) numero = numero.slice(1);
+    numero = numero.replace(/^(\d{2,4})15(\d{6,8})$/, "$1$2");
+    return `549${numero}`;
+  }
+
+  const telefonoVendedor = normalizarTelefonoAR(publicacion.vendedor.telefono);
 
   return (
     <div className="detalle">
@@ -82,9 +90,13 @@ function DetallePublicacion() {
         </div>
 
         <div className="detalle__info">
-          <span className="detalle__categoria">[ {publicacion.categoria.nombre} ]</span>
+          <span className="detalle__categoria">
+            [ {publicacion.categoria.nombre} ]
+          </span>
           <h1>{publicacion.titulo}</h1>
-          <p className="detalle__precio">${publicacion.precio.toLocaleString("es-AR")}</p>
+          <p className="detalle__precio">
+            ${publicacion.precio.toLocaleString("es-AR")}
+          </p>
           <p className="detalle__descripcion">{publicacion.descripcion}</p>
 
           <div className="detalle__meta">
