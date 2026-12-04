@@ -89,13 +89,16 @@ function Registro() {
               />
             </div>
             <div className="campo">
-              <label htmlFor="telefono">Teléfono (para que te contacten por WhatsApp)</label>
+              <label htmlFor="telefono">
+                Celular (para que te contacten por WhatsApp)
+              </label>
               <input
                 id="telefono"
                 type="tel"
                 value={telefono}
                 onChange={(e) => setTelefono(e.target.value)}
-                placeholder="Ej: 3425123456"
+                placeholder="Ej: 342 5123456 (código de área sin 0 y sin 15)"
+                required
               />
             </div>
             <div className="campo">

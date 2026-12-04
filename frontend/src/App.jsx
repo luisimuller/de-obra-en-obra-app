@@ -7,6 +7,7 @@ import DetallePublicacion from "./pages/DetallePublicacion";
 import Registro from "./pages/Registro";
 import Mapa from "./pages/Mapa";
 import Busquedas from "./pages/Busquedas";
+import Perfil from "./pages/Perfil";
 
 function App() {
   return (
@@ -51,6 +52,30 @@ function App() {
           element={
             <RutaPrivada>
               <Busquedas />
+            </RutaPrivada>
+          }
+        />
+        <Route
+          path="/perfil"
+          element={
+            <RutaPrivada>
+              <Perfil />
+            </RutaPrivada>
+          }
+        />
+        <Route
+          path="/perfil"
+          element={
+            <RutaPrivada>
+              <Perfil />
+            </RutaPrivada>
+          }
+        />
+        <Route
+          path="/perfil"
+          element={
+            <RutaPrivada>
+              <Perfil />
             </RutaPrivada>
           }
         />

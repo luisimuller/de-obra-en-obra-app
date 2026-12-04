@@ -58,6 +58,12 @@ function Publicaciones() {
           >
             Mis búsquedas{alertasSinLeer > 0 ? ` (${alertasSinLeer})` : ""}
           </Link>
+          <Link
+            to="/perfil"
+            className="tablon__nuevo tablon__nuevo--secundario"
+          >
+            Mi perfil
+          </Link>
           <button onClick={cerrarSesion}>Cerrar sesión</button>
         </div>
       </header>

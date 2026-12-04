@@ -1,0 +1,14 @@
+.mensaje-exito {
+  background: var(--color-superficie);
+  border: 2px solid var(--color-secundario);
+  border-left: 8px solid var(--color-secundario);
+  color: var(--color-secundario);
+  font-weight: 700;
+  padding: 0.7rem 0.9rem;
+}
+
+.nueva-publicacion input:disabled {
+  background: var(--color-fondo);
+  color: var(--color-tinta-suave);
+  cursor: not-allowed;
+}

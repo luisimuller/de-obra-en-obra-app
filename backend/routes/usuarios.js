@@ -3,14 +3,42 @@ const router = express.Router();
 const prisma = require("../prisma-client");
 const bcrypt = require("bcryptjs");
 
-router.get("/", async (req, res) => {
-    try {
-        const usuarios = await prisma.usuario.findMany();
-        res.json(usuarios);
-    } catch (error) {
-        console.error(error);
-        res.status(500).json({ error: "Error al obtener usuarios" });
+const verificarToken = require("../middleware/auth");
+
+const camposPublicos = { id: true, nombre: true, correo: true, telefono: true, creadoEn: true };
+
+router.get("/me", verificarToken, async (req, res) => {
+  try {
+    const usuario = await prisma.usuario.findUnique({
+      where: { id: req.usuario.id },
+      select: camposPublicos,
+    });
+    if (!usuario) {
+      return res.status(404).json({ error: "Usuario no encontrado" });
     }
+    res.json(usuario);
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ error: "Error al obtener tus datos" });
+  }
+});
+
+router.patch("/me", verificarToken, async (req, res) => {
+  try {
+    const { nombre, telefono } = req.body;
+    if (!nombre || !nombre.trim()) {
+      return res.status(400).json({ error: "El nombre no puede quedar vacío" });
+    }
+    const actualizado = await prisma.usuario.update({
+      where: { id: req.usuario.id },
+      data: { nombre: nombre.trim(), telefono: telefono || null },
+      select: camposPublicos,
+    });
+    res.json(actualizado);
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ error: "Error al actualizar tus datos" });
+  }
 });
 
 router.post("/", async (req, res) => {
