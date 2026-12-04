@@ -4,10 +4,10 @@ import "./Publicaciones.css";
 import { useNavigate, Link } from "react-router-dom";
 import apiFetch from "../services/api";
 
-
 function Publicaciones() {
   const [publicaciones, setPublicaciones] = useState([]);
   const [error, setError] = useState("");
+  const [alertasSinLeer, setAlertasSinLeer] = useState(0);
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -21,6 +21,16 @@ function Publicaciones() {
     }
 
     cargarPublicaciones();
+    async function cargarAlertas() {
+      try {
+        const alertas = await apiFetch("/busquedas/alertas");
+        setAlertasSinLeer(alertas.filter((a) => !a.leida).length);
+      } catch (err) {
+        console.error(err);
+      }
+    }
+
+    cargarAlertas();
   }, []);
 
   function cerrarSesion() {
@@ -36,8 +46,18 @@ function Publicaciones() {
           <h1>Materiales disponibles</h1>
         </div>
         <div className="tablon__acciones">
-          <Link to="/publicaciones/nueva" className="tablon__nuevo">+ Publicar</Link>
-          <Link to="/mapa" className="tablon__nuevo tablon__nuevo--secundario">Ver en mapa</Link>
+          <Link to="/publicaciones/nueva" className="tablon__nuevo">
+            + Publicar
+          </Link>
+          <Link to="/mapa" className="tablon__nuevo tablon__nuevo--secundario">
+            Ver en mapa
+          </Link>
+          <Link
+            to="/busquedas"
+            className="tablon__nuevo tablon__nuevo--secundario"
+          >
+            Mis búsquedas{alertasSinLeer > 0 ? ` (${alertasSinLeer})` : ""}
+          </Link>
           <button onClick={cerrarSesion}>Cerrar sesión</button>
         </div>
       </header>
@@ -70,7 +90,10 @@ function Publicaciones() {
                 </span>
                 <span>Publica: {publicacion.vendedor.nombre}</span>
               </div>
-              <Link to={`/publicaciones/${publicacion.id}`} className="aviso__ver">
+              <Link
+                to={`/publicaciones/${publicacion.id}`}
+                className="aviso__ver"
+              >
                 Ver publicación
               </Link>
             </div>

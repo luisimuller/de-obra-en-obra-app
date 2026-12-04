@@ -1,0 +1,136 @@
+.busquedas {
+  max-width: 48rem;
+  margin: 0 auto;
+  padding: 3rem 1.5rem 4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.busquedas__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 1rem;
+  border-bottom: 4px solid var(--color-tinta);
+  padding-bottom: 1.25rem;
+}
+
+.busquedas__eyebrow {
+  display: block;
+  color: var(--color-acento);
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+  margin-bottom: 0.35rem;
+}
+
+.busquedas__header h1 {
+  font-size: 2.2rem;
+}
+
+.busquedas__volver {
+  color: var(--color-tinta);
+  font-weight: 700;
+}
+
+.busquedas__tarjeta {
+  background: var(--color-superficie);
+  border: 3px solid var(--color-tinta);
+  border-top: 10px solid var(--color-acento);
+  box-shadow: 10px 10px 0 var(--color-secundario);
+  padding: 2rem;
+}
+
+.busquedas__tarjeta h2 {
+  margin-bottom: 1.25rem;
+}
+
+.busquedas__tarjeta select {
+  font-family: var(--fuente-texto);
+  font-size: 1rem;
+  padding: 0.7rem 0.8rem;
+  border: 2px solid var(--color-tinta);
+  background: var(--color-superficie);
+  color: var(--color-tinta);
+}
+
+.busquedas__tarjeta .campo-fila {
+  display: flex;
+  gap: 1rem;
+}
+
+.busquedas__tarjeta .campo-fila .campo {
+  flex: 1;
+}
+
+.busquedas__titulo-seccion {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.busquedas__contador {
+  font-family: var(--fuente-texto);
+  font-size: 0.8rem;
+  background: var(--color-acento);
+  color: var(--color-superficie);
+  padding: 0.2rem 0.6rem;
+}
+
+.busquedas__vacio {
+  color: var(--color-tinta-suave);
+  font-style: italic;
+}
+
+.busquedas__lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.alerta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  background: var(--color-superficie);
+  border: 3px solid var(--color-borde);
+  padding: 0.9rem 1.1rem;
+}
+
+.alerta--nueva {
+  border-color: var(--color-tinta);
+  border-left: 10px solid var(--color-acento);
+}
+
+.alerta strong {
+  display: block;
+}
+
+.alerta__meta {
+  font-size: 0.85rem;
+  color: var(--color-tinta-suave);
+}
+
+.alerta__acciones {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  white-space: nowrap;
+}
+
+.alerta__acciones a {
+  color: var(--color-tinta);
+  font-weight: 700;
+}
+
+.alerta button {
+  font-size: 0.85rem;
+  padding: 0.45rem 0.8rem;
+}
