@@ -87,7 +87,7 @@ router.get("/", async (req, res) => {
   try {
     const publicaciones = await prisma.publicacion.findMany({
       include: {
-        vendedor: true,
+        vendedor: { select: { id: true, nombre: true, telefono: true }}, 
         categoria: true,
         fotos: true,
       },
@@ -106,7 +106,7 @@ router.get("/:id", async (req, res) => {
     const publicacion = await prisma.publicacion.findUnique({
       where: { id },
       include: {
-        vendedor: true,
+        vendedor: { select: { id: true, nombre: true, telefono: true }}, 
         categoria: true,
         fotos: true,
       },
