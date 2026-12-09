@@ -170,5 +170,34 @@
 }
 
 .tablon__nuevo--secundario:hover {
-  background: #1F3348;
+  background: #1f3348;
+}
+
+.tablon__acciones .tablon__nuevo {
+  margin-right: 0;
+}
+
+@media (max-width: 600px) {
+  .tablon {
+    padding: 1.5rem 1rem 3rem;
+  }
+  .tablon__header h1 {
+    font-size: 1.8rem;
+  }
+  .tablon__acciones .tablon__nuevo,
+  .tablon__acciones button {
+    flex: 1 1 calc(50% - 0.3rem);
+    justify-content: center;
+    text-align: center;
+  }
+  .aviso__icono {
+    display: none;
+  }
+  .aviso__contenido {
+    padding: 1rem;
+  }
+  .aviso__linea-superior {
+    flex-direction: column;
+    gap: 0.25rem;
+  }
 }

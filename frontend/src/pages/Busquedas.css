@@ -134,3 +134,28 @@
   font-size: 0.85rem;
   padding: 0.45rem 0.8rem;
 }
+
+@media (max-width: 600px) {
+  .busquedas {
+    padding: 1.5rem 1rem 3rem;
+  }
+  .busquedas__header h1 {
+    font-size: 1.8rem;
+  }
+  .busquedas__tarjeta {
+    padding: 1.5rem 1.25rem;
+    box-shadow: 6px 6px 0 var(--color-secundario);
+  }
+  .busquedas__tarjeta .campo-fila {
+    flex-direction: column;
+    gap: 0;
+  }
+  .alerta {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .alerta__acciones {
+    width: 100%;
+    justify-content: space-between;
+  }
+}

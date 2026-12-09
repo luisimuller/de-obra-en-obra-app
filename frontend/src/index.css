@@ -1,16 +1,16 @@
-@import url('https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;500;600;700&display=swap');
+@import url("https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;500;600;700&display=swap");
 
 :root {
-  --color-fondo: #EDEAE3;
-  --color-superficie: #F7F5F0;
+  --color-fondo: #edeae3;
+  --color-superficie: #f7f5f0;
   --color-tinta: #232019;
-  --color-tinta-suave: #5C574C;
-  --color-acento: #D2540E;
-  --color-acento-oscuro: #A8420A;
-  --color-secundario: #2E4A63;
-  --color-borde: #C9C2B4;
-  --fuente-display: 'Archivo Black', sans-serif;
-  --fuente-texto: 'Archivo', sans-serif;
+  --color-tinta-suave: #5c574c;
+  --color-acento: #d2540e;
+  --color-acento-oscuro: #a8420a;
+  --color-secundario: #2e4a63;
+  --color-borde: #c9c2b4;
+  --fuente-display: "Archivo Black", sans-serif;
+  --fuente-texto: "Archivo", sans-serif;
 }
 
 * {
@@ -25,7 +25,9 @@ body {
   line-height: 1.5;
 }
 
-h1, h2, h3 {
+h1,
+h2,
+h3 {
   font-family: var(--fuente-display);
   text-transform: uppercase;
   letter-spacing: 0.01em;
@@ -65,4 +67,11 @@ input {
 input:focus {
   outline: 3px solid var(--color-secundario);
   outline-offset: 1px;
+}
+
+input,
+select,
+textarea {
+  min-width: 0;
+  max-width: 100%;
 }

@@ -28,3 +28,19 @@
   flex: 1;
   width: 100%;
 }
+
+.mapa-pantalla {
+  height: 100dvh;
+}
+.mapa-pantalla__volver {
+  white-space: nowrap;
+}
+
+@media (max-width: 600px) {
+  .mapa-pantalla__header {
+    padding: 1rem;
+  }
+  .mapa-pantalla__header h1 {
+    font-size: 1.3rem;
+  }
+}

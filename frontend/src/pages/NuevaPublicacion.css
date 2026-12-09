@@ -89,3 +89,24 @@
   font-size: 0.9rem;
   color: #2c4a63;
 }
+
+.campo-fila .campo {
+  min-width: 0;
+}
+
+@media (max-width: 600px) {
+  .nueva-publicacion {
+    padding: 1.5rem 1rem 3rem;
+  }
+  .nueva-publicacion__tarjeta {
+    padding: 1.5rem 1.25rem;
+    box-shadow: 6px 6px 0 var(--color-secundario);
+  }
+  .nueva-publicacion__tarjeta h1 {
+    font-size: 1.6rem;
+  }
+  .campo-fila {
+    flex-direction: column;
+    gap: 0;
+  }
+}

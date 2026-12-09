@@ -63,22 +63,6 @@ function App() {
             </RutaPrivada>
           }
         />
-        <Route
-          path="/perfil"
-          element={
-            <RutaPrivada>
-              <Perfil />
-            </RutaPrivada>
-          }
-        />
-        <Route
-          path="/perfil"
-          element={
-            <RutaPrivada>
-              <Perfil />
-            </RutaPrivada>
-          }
-        />
         <Route path="/registro" element={<Registro />} />
       </Routes>
     </BrowserRouter>
