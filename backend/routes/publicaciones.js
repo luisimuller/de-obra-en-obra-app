@@ -70,6 +70,17 @@ router.post(
   async (req, res) => {
     try {
       const publicacionId = Number(req.params.id);
+      const publicacion = await prisma.publicacion.findUnique({
+        where: { id: publicacionId },
+      });
+      if (!publicacion) {
+        return res.status(404).json({ error: "Publicación no encontrada" });
+      }
+      if (publicacion.vendedorId !== req.usuario.id) {
+        return res
+          .status(403)
+          .json({ error: "Solo podés subir fotos a tus publicaciones" });
+      }
 
       const urls = await Promise.all(req.files.map(guardarFoto));
 
