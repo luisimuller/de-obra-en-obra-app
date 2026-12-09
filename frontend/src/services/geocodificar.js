@@ -1,5 +1,5 @@
 async function geocodificarDireccion(direccionTexto) {
-  const url = `https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(direccionTexto)}`;
+  const url = `https://nominatim.openstreetmap.org/search?format=json&countrycodes=ar&q=${encodeURIComponent(direccionTexto)}`;
   const respuesta = await fetch(url);
   const datos = await respuesta.json();
 
@@ -7,7 +7,11 @@ async function geocodificarDireccion(direccionTexto) {
     throw new Error("No pudimos encontrar esa dirección. Probá escribirla distinto (con localidad y provincia).");
   }
 
-  return { latitud: datos[0].lat, longitud: datos[0].lon };
+  return {
+    latitud: datos[0].lat,
+    longitud: datos[0].lon,
+    direccionEncontrada: datos[0].display_name,
+  };
 }
 
 export default geocodificarDireccion;

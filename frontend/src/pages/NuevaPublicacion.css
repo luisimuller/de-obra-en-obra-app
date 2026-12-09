@@ -67,3 +67,25 @@
 .boton-secundario:hover {
   background: var(--color-fondo) !important;
 }
+.boton-verificar {
+  align-self: flex-start;
+  margin-top: 8px;
+  padding: 0.4rem 0.9rem;
+  background: transparent;
+  color: var(--color-tinta);
+}
+
+.boton-verificar:hover {
+  background: var(--color-fondo);
+}
+
+.boton-verificar:disabled {
+  background: transparent;
+  color: var(--color-borde);
+}
+
+.ubicacion-encontrada {
+  margin-top: 8px;
+  font-size: 0.9rem;
+  color: #2c4a63;
+}

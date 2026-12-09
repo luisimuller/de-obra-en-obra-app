@@ -18,6 +18,7 @@ function NuevaPublicacion() {
   const navigate = useNavigate();
   const [categoriaNueva, setCategoriaNueva] = useState("");
   const [fotos, setFotos] = useState([]);
+  const [ubicacion, setUbicacion] = useState(null);
 
   useEffect(() => {
     async function cargarCategorias() {
@@ -32,6 +33,16 @@ function NuevaPublicacion() {
 
     cargarCategorias();
   }, []);
+  async function verificarDireccion() {
+    setError("");
+    try {
+      const resultado = await geocodificarDireccion(direccion);
+      setUbicacion(resultado);
+    } catch (err) {
+      setUbicacion(null);
+      setError(err.message);
+    }
+  }
 
   async function manejarSubmit(evento) {
     evento.preventDefault();
@@ -39,6 +50,9 @@ function NuevaPublicacion() {
     setCargando(true);
 
     try {
+      if (!ubicacion) {
+        throw new Error("Verificá la dirección antes de publicar");
+      }
       let categoriaIdFinal = categoriaId;
 
       if (categoriaId === "otra") {
@@ -54,7 +68,7 @@ function NuevaPublicacion() {
         categoriaIdFinal = categoriaCreada.id;
       }
 
-      const { latitud, longitud } = await geocodificarDireccion(direccion);
+      const { latitud, longitud } = ubicacion;
 
       const nuevaPublicacion = await apiFetch("/publicaciones", {
         method: "POST",
@@ -160,10 +174,31 @@ function NuevaPublicacion() {
               id="direccion"
               type="text"
               value={direccion}
-              onChange={(e) => setDireccion(e.target.value)}
+              onChange={(e) => {
+                setDireccion(e.target.value);
+                setUbicacion(null);
+              }}
               placeholder="Ej: Av. San Martín 1234, Santo Tomé, Santa Fe"
               required
             />
+            <button
+              type="button"
+              className="boton-verificar"
+              onClick={verificarDireccion}
+              disabled={!direccion.trim()}
+            >
+              Verificar dirección
+            </button>
+            {ubicacion && (
+              <p className="ubicacion-encontrada">
+                Ubicamos: {ubicacion.direccionEncontrada}
+                <br />
+                <small>
+                  ¿No es ahí? Agregá la localidad y la provincia, y volvé a
+                  verificar.
+                </small>
+              </p>
+            )}
           </div>
 
           <div className="campo-fila">
