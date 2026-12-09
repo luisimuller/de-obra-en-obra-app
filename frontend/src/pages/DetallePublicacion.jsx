@@ -4,6 +4,8 @@ import apiFetch, { API_URL } from "../services/api";
 import { iconoPorCategoria } from "../components/Iconos";
 import "./DetallePublicacion.css";
 
+const urlFoto = (url) => (url.startsWith("http") ? url : `${API_URL}${url}`);
+
 function DetallePublicacion() {
   const { id } = useParams();
   const [publicacion, setPublicacion] = useState(null);
@@ -64,7 +66,7 @@ function DetallePublicacion() {
             <>
               <img
                 className="detalle__foto-principal"
-                src={`${API_URL}${publicacion.fotos[fotoActiva].url}`}
+                src={urlFoto(publicacion.fotos[fotoActiva].url)}
                 alt={publicacion.titulo}
               />
               {publicacion.fotos.length > 1 && (
@@ -72,7 +74,7 @@ function DetallePublicacion() {
                   {publicacion.fotos.map((foto, indice) => (
                     <img
                       key={foto.id}
-                      src={`${API_URL}${foto.url}`}
+                      src={urlFoto(foto.url)}
                       alt=""
                       className={indice === fotoActiva ? "activa" : ""}
                       onClick={() => setFotoActiva(indice)}

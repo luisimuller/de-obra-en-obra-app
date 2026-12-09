@@ -3,22 +3,15 @@ const router = express.Router();
 const prisma = require("../prisma-client");
 const verificarToken = require("../middleware/auth");
 const multer = require("multer");
-const path = require("path");
 const { generarAlertas } = require("../services/matching");
 
-const almacenamiento = multer.diskStorage({
-  destination: "uploads/",
-  filename: (req, file, cb) => {
-    const nombreUnico =
-      Date.now() +
-      "-" +
-      Math.round(Math.random() * 1e9) +
-      path.extname(file.originalname);
-    cb(null, nombreUnico);
-  },
-});
+const { guardarFoto } = require("../services/almacenamientoFotos");
 
-const upload = multer({ storage: almacenamiento });
+const upload = multer({
+  storage: multer.memoryStorage(),
+  limits: { fileSize: 5 * 1024 * 1024 }, // máximo 5 MB por foto
+  fileFilter: (req, file, cb) => cb(null, file.mimetype.startsWith("image/")),
+});
 
 router.post("/", verificarToken, async (req, res) => {
   try {
@@ -78,14 +71,12 @@ router.post(
     try {
       const publicacionId = Number(req.params.id);
 
+      const urls = await Promise.all(req.files.map(guardarFoto));
+
       const fotosCreadas = await Promise.all(
-        req.files.map((archivo, indice) =>
+        urls.map((url, indice) =>
           prisma.publicacionFoto.create({
-            data: {
-              publicacionId,
-              url: `/uploads/${archivo.filename}`,
-              orden: indice,
-            },
+            data: { publicacionId, url, orden: indice },
           }),
         ),
       );
