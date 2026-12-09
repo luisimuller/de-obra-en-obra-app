@@ -35,7 +35,7 @@ router.post("/", async (req, res) => {
     try {
         const { nombre, categoriaPadreId } = req.body;
         if (!nombre) {
-            return res.status(400).json * ({ error: "El nombre es obligatorio" })
+            return res.status(400).json({ error: "El nombre es obligatorio" })
         }
         const nuevaCategoria = await prisma.categoria.create({
             data: {
