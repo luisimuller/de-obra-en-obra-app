@@ -7,22 +7,27 @@ const publicacionesRouter = require("./routes/publicaciones");
 const authRouter = require("./routes/auth");
 const busquedasRouter = require("./routes/busquedas");
 const app = express();
-const PORT = 3000;
+const PORT = process.env.PORT || 3000;
 
-app.use(cors());
+const origenesPermitidos = process.env.FRONTEND_URL
+  ? process.env.FRONTEND_URL.split(",").map((url) => url.trim())
+  : true;
+
+app.use(cors({ origin: origenesPermitidos }));
+
 app.use(express.json());
 
 app.get("/", (req, res) => {
   res.json({ mensaje: "API de De Obra en Obra funcionando" });
 });
 
-app.use("/usuarios",usuariosRouter);
-app.use("/categorias",categoriasRouter);
-app.use("/publicaciones",publicacionesRouter);
+app.use("/usuarios", usuariosRouter);
+app.use("/categorias", categoriasRouter);
+app.use("/publicaciones", publicacionesRouter);
 app.use("/auth", authRouter);
 app.use("/uploads", express.static("uploads"));
 app.use("/busquedas", busquedasRouter);
 
 app.listen(PORT, () => {
-  console.log(`Servidor corriendo en http://localhost:${PORT}`);
+  console.log(`Servidor corriendo en el puerto ${PORT}`);
 });
