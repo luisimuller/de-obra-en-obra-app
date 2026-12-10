@@ -1,7 +1,6 @@
 import { useState } from "react";
 import apiFetch from "../services/api";
-import { IconoLadrillo, IconoCeramico, IconoAbertura, IconoMadera } from "../components/Iconos";
-import "./Login.css";
+import LayoutAcceso from "../components/LayoutAcceso";
 import { useNavigate, Link } from "react-router-dom";
 
 function Login() {
@@ -32,81 +31,43 @@ function Login() {
   }
 
   return (
-    <div className="login-split">
-      <div className="login-hero">
-        <div className="login-hero__grilla" />
-        <div className="login-hero__franja" />
-        <div className="login-hero__contenido">
-          <span className="login-hero__sello">N.° 01 — ACCESO</span>
-          <h1 className="login-hero__titulo">
-            De Obra
-            <br />
-            en Obra
-          </h1>
-          <p className="login-hero__bajada">
-            <strong>Lo que sobra en una obra, falta en otra.</strong> <br /> Publicá, buscá y
-            encontrá materiales cerca tuyo.
-          </p>
-          <ul className="login-hero__materiales">
-            <li>
-              <IconoLadrillo /> Ladrillos
-            </li>
-            <li>
-              <IconoCeramico /> Cerámicos
-            </li>
-            <li>
-              <IconoAbertura /> Aberturas
-            </li>
-            <li>
-              <IconoMadera /> Maderas
-            </li>
-            <li className="login-hero__mas">+ Más</li>
-
-          </ul>
-        </div>
-      </div>
-
-      <div className="login-panel">
-        <div className="login-panel__cinta">
-          <div className="login-panel__cinta-texto">
-            <span>VENDÉ LO QUE TE SOBRÓ — ENCONTRÁ LO QUE TE FALTA — </span>
-            <span>VENDÉ LO QUE TE SOBRÓ — ENCONTRÁ LO QUE TE FALTA — </span>
+    <LayoutAcceso>
+      <div className="acceso-tarjeta">
+        <h2>Ingresá a tu cuenta</h2>
+        <p className="acceso-tarjeta__bajada">
+          Para publicar materiales y guardar búsquedas.
+        </p>
+        <form onSubmit={manejarSubmit} autoComplete="off">
+          <div className="campo">
+            <label htmlFor="correo">Correo</label>
+            <input
+              id="correo"
+              type="email"
+              value={correo}
+              onChange={(e) => setCorreo(e.target.value)}
+              required
+            />
           </div>
-        </div>
-        <div className="orden-trabajo">
-          <h2>Iniciar sesión</h2>
-          <form onSubmit={manejarSubmit} autoComplete="off">
-            <div className="campo">
-              <label htmlFor="correo">Correo</label>
-              <input
-                id="correo"
-                type="email"
-                value={correo}
-                onChange={(e) => setCorreo(e.target.value)}
-                required
-              />
-            </div>
-            <div className="campo">
-              <label htmlFor="password">Contraseña</label>
-              <input
-                id="password"
-                type="password"
-                value={passwordHash}
-                onChange={(e) => setPasswordHash(e.target.value)}
-                required
-              />
-            </div>
-            {error && <p className="mensaje-error">{error}</p>}
-            <button type="submit" disabled={cargando}>
-              {cargando ? "Ingresando..." : "Ingresar"}
-            </button>
-            <p className="login-panel__link">
-              ¿No tenés cuenta? <Link to="/registro">Registrate</Link>
-            </p>
-          </form>
-        </div>
+          <div className="campo">
+            <label htmlFor="password">Contraseña</label>
+            <input
+              id="password"
+              type="password"
+              value={passwordHash}
+              onChange={(e) => setPasswordHash(e.target.value)}
+              required
+            />
+          </div>
+          {error && <p className="mensaje-error">{error}</p>}
+          <button type="submit" disabled={cargando}>
+            {cargando ? "Ingresando..." : "Ingresar"}
+          </button>
+        </form>
+        <p className="acceso-tarjeta__pie">
+          ¿No tenés cuenta? <Link to="/registro">Registrate</Link>
+        </p>
       </div>
-    </div>
+    </LayoutAcceso>
   );
 }
 
