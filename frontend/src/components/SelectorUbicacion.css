@@ -2,9 +2,7 @@
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
-  padding: 1rem;
-  border: 2px dashed var(--color-borde);
-  background: var(--color-fondo);
+  padding: 0;
 }
 
 .selector-ubicacion__ayuda {
@@ -35,18 +33,24 @@
 
 .selector-ubicacion__buscar {
   align-self: flex-start;
-  background: var(--color-tinta);
+  background: var(--color-superficie);
+  color: var(--color-tinta);
+  border: 1px solid var(--color-tinta);
   font-size: 0.9rem;
-  padding: 0.55rem 1rem;
+  padding: 0.6rem 1rem;
 }
 
 .selector-ubicacion__buscar:hover {
-  background: var(--color-secundario);
+  background: var(--color-tinta);
+  color: #ffffff;
 }
 
 .selector-ubicacion__opciones {
   background: var(--color-superficie);
-  border: 2px solid var(--color-tinta);
+  border: 1px solid var(--color-borde);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: var(--sombra-suave);
 }
 
 .selector-ubicacion__opciones p {
@@ -68,6 +72,7 @@
 }
 
 .selector-ubicacion__opciones button {
+  border-radius: 0;
   display: flex;
   align-items: center;
   gap: 0.7rem;
@@ -122,20 +127,23 @@
   padding: 0.55rem 0.8rem;
   font-size: 0.85rem;
   font-weight: 600;
-  border-left: 4px solid var(--color-secundario);
-  background: rgba(46, 74, 99, 0.1);
+  border-radius: var(--radio);
+  background: #e7f0fa;
+  color: #1e4e7e;
 }
 
 .selector-ubicacion__aviso--revisar {
-  border-left-color: var(--color-acento);
-  background: rgba(210, 84, 14, 0.1);
+  background: #fff4ec;
+  color: #8a3a0b;
 }
 
 .selector-ubicacion__mapa {
   height: 18rem;
   width: 100%;
-  border: 2px solid var(--color-tinta);
+  border: 1px solid var(--color-borde);
+  border-radius: 12px;
   cursor: crosshair;
+  z-index: 0;
 }
 
 .selector-ubicacion__privacidad {

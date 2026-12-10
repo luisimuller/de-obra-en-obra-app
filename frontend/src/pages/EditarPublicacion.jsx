@@ -83,9 +83,6 @@ function EditarPublicacion() {
   return (
     <div className="nueva-publicacion">
       <div className="nueva-publicacion__tarjeta">
-        <span className="nueva-publicacion__eyebrow">
-          N.° 03 — Editar material
-        </span>
         <h1>Modificar publicación</h1>
 
         <form onSubmit={manejarSubmit}>

@@ -48,15 +48,28 @@ function Perfil() {
   }
 
   return (
-    <div className="nueva-publicacion">
-      <div className="nueva-publicacion__tarjeta">
-        <span className="nueva-publicacion__eyebrow">N.° 05 — Perfil</span>
-        <h1>Mis datos</h1>
+    <div className="nueva-publicacion nueva-publicacion--angosta">
+      <header className="perfil__encabezado">
+        <span className="perfil__avatar" aria-hidden="true">
+          {nombre
+            .split(" ")
+            .filter(Boolean)
+            .slice(0, 2)
+            .map((parte) => parte[0].toUpperCase())
+            .join("")}
+        </span>
+        <div>
+          <h1>{nombre || "Mi perfil"}</h1>
+          <p>Tus datos de contacto</p>
+        </div>
+      </header>
 
+      <div className="nueva-publicacion__tarjeta">
         <form onSubmit={guardarCambios}>
           <div className="campo">
-            <label htmlFor="correo">Correo (no se puede cambiar)</label>
+            <label htmlFor="correo">Correo</label>
             <input id="correo" type="email" value={correo} disabled />
+            <span className="campo__ayuda">El correo no se puede cambiar.</span>
           </div>
 
           <div className="campo">
@@ -71,22 +84,30 @@ function Perfil() {
           </div>
 
           <div className="campo">
-            <label htmlFor="telefono">Celular (para que te contacten por WhatsApp)</label>
+            <label htmlFor="telefono">Celular</label>
             <input
               id="telefono"
               type="tel"
               value={telefono}
               onChange={(e) => setTelefono(e.target.value)}
-              placeholder="Ej: 342 5123456 (código de área sin 0 y sin 15)"
+              placeholder="Ej: 342 5123456"
               required
             />
+            <span className="campo__ayuda">
+              Código de área sin 0 y sin 15. Es el número al que te escriben por
+              WhatsApp.
+            </span>
           </div>
 
           {error && <p className="mensaje-error">{error}</p>}
           {exito && <p className="mensaje-exito">{exito}</p>}
 
           <div className="nueva-publicacion__acciones">
-            <button type="button" className="boton-secundario" onClick={() => navigate("/publicaciones")}>
+            <button
+              type="button"
+              className="boton-secundario"
+              onClick={() => navigate("/publicaciones")}
+            >
               Volver
             </button>
             <button type="submit" disabled={cargando}>
@@ -95,6 +116,15 @@ function Perfil() {
           </div>
         </form>
       </div>
+
+      <p className="perfil__nota">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="4" y="10" width="16" height="11" rx="2" />
+          <path d="M8 10V7a4 4 0 0 1 8 0v3" />
+        </svg>
+        Tu celular solo se usa para el botón de WhatsApp de tus publicaciones.
+        Nunca mostramos tu dirección.
+      </p>
     </div>
   );
 }

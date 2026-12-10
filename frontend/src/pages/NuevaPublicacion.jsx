@@ -93,13 +93,21 @@ function NuevaPublicacion() {
 
   return (
     <div className="nueva-publicacion">
-      <div className="nueva-publicacion__tarjeta">
-        <span className="nueva-publicacion__eyebrow">
-          N.° 03 — Alta de material
-        </span>
+      <header className="nueva-publicacion__encabezado">
         <h1>Publicar un material</h1>
+        <p>Completá los datos y queda visible para la gente de tu zona.</p>
+      </header>
 
-        <form onSubmit={manejarSubmit}>
+      <form onSubmit={manejarSubmit} className="nueva-publicacion__form">
+        <section className="paso">
+          <div className="paso__titulo">
+            <span className="paso__numero">1</span>
+            <div>
+              <h2>¿Qué publicás?</h2>
+              <p>Un título claro ayuda a que te encuentren.</p>
+            </div>
+          </div>
+
           <div className="campo">
             <label htmlFor="categoria">Categoría</label>
             <select
@@ -153,16 +161,21 @@ function NuevaPublicacion() {
               value={descripcion}
               onChange={(e) => setDescripcion(e.target.value)}
               rows={3}
-              placeholder="Contá el estado, de dónde sobró, etc."
+              placeholder="Contá el estado, de dónde sobró, si está bajo techo…"
             />
           </div>
+        </section>
 
-          <div className="campo">
-            <label>Ubicación del material</label>
-            <SelectorUbicacion onChange={setUbicacion} />
+        <section className="paso">
+          <div className="paso__titulo">
+            <span className="paso__numero">2</span>
+            <div>
+              <h2>Cantidad y precio</h2>
+              <p>El precio final lo arreglás con quien te contacte.</p>
+            </div>
           </div>
 
-          <div className="campo-fila">
+          <div className="campo-fila campo-fila--tres">
             <div className="campo">
               <label htmlFor="cantidad">Cantidad</label>
               <input
@@ -170,6 +183,7 @@ function NuevaPublicacion() {
                 type="number"
                 value={cantidad}
                 onChange={(e) => setCantidad(e.target.value)}
+                placeholder="Ej: 180"
               />
             </div>
             <div className="campo">
@@ -179,23 +193,48 @@ function NuevaPublicacion() {
                 type="text"
                 value={unidad}
                 onChange={(e) => setUnidad(e.target.value)}
-                placeholder="Ej: bolsas, m2 — dejalo vacío si no aplica"
+                placeholder="Ej: unidades, m², bolsas"
+              />
+            </div>
+            <div className="campo">
+              <label htmlFor="precio">Precio</label>
+              <input
+                id="precio"
+                type="number"
+                value={precio}
+                onChange={(e) => setPrecio(e.target.value)}
+                placeholder="$"
+                required
               />
             </div>
           </div>
+        </section>
 
-          <div className="campo">
-            <label htmlFor="precio">Precio</label>
-            <input
-              id="precio"
-              type="number"
-              value={precio}
-              onChange={(e) => setPrecio(e.target.value)}
-              required
-            />
+        <section className="paso">
+          <div className="paso__titulo">
+            <span className="paso__numero">3</span>
+            <div>
+              <h2>Fotos</h2>
+              <p>Opcional, pero ayudan a que se vea el estado del material.</p>
+            </div>
           </div>
-          <div className="campo">
-            <label htmlFor="fotos">Fotos (hasta 5, opcional)</label>
+
+          <label htmlFor="fotos" className="zona-fotos">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="3" y="5" width="18" height="14" rx="2" />
+              <circle cx="9" cy="10" r="2" />
+              <path d="m21 15-5-5L5 19" />
+            </svg>
+            <span className="zona-fotos__titulo">
+              {fotos.length > 0
+                ? `${fotos.length} ${fotos.length === 1 ? "foto elegida" : "fotos elegidas"}`
+                : "Tocá para elegir tus fotos"}
+            </span>
+            <span className="zona-fotos__ayuda">
+              {fotos.length > 0
+                ? fotos.map((foto) => foto.name).join(", ")
+                : "Hasta 5 fotos, en JPG o PNG."}
+            </span>
             <input
               id="fotos"
               type="file"
@@ -203,24 +242,35 @@ function NuevaPublicacion() {
               multiple
               onChange={(e) => setFotos(Array.from(e.target.files).slice(0, 5))}
             />
-          </div>
+          </label>
+        </section>
 
-          {error && <p className="mensaje-error">{error}</p>}
-
-          <div className="nueva-publicacion__acciones">
-            <button
-              type="button"
-              className="boton-secundario"
-              onClick={() => navigate("/publicaciones")}
-            >
-              Cancelar
-            </button>
-            <button type="submit" disabled={cargando}>
-              {cargando ? "Publicando..." : "Publicar"}
-            </button>
+        <section className="paso">
+          <div className="paso__titulo">
+            <span className="paso__numero">4</span>
+            <div>
+              <h2>Ubicación</h2>
+              <p>Los demás ven solo una zona aproximada, nunca tu dirección.</p>
+            </div>
           </div>
-        </form>
-      </div>
+          <SelectorUbicacion onChange={setUbicacion} />
+        </section>
+
+        {error && <p className="mensaje-error">{error}</p>}
+
+        <div className="nueva-publicacion__acciones">
+          <button
+            type="button"
+            className="boton-secundario"
+            onClick={() => navigate("/publicaciones")}
+          >
+            Cancelar
+          </button>
+          <button type="submit" disabled={cargando}>
+            {cargando ? "Publicando..." : "Publicar material"}
+          </button>
+        </div>
+      </form>
     </div>
   );
 }
