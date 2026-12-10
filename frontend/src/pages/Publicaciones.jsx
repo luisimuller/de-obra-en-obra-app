@@ -2,7 +2,9 @@ import { useEffect, useState } from "react";
 import { iconoPorCategoria } from "../components/Iconos";
 import "./Publicaciones.css";
 import { useNavigate, Link } from "react-router-dom";
-import apiFetch from "../services/api";
+import apiFetch, { API_URL } from "../services/api";
+
+const urlFoto = (url) => (url.startsWith("http") ? url : `${API_URL}${url}`);
 
 function Publicaciones() {
   const [publicaciones, setPublicaciones] = useState([]);
@@ -73,36 +75,42 @@ function Publicaciones() {
         <p className="tablon__vacio">Todavía no hay publicaciones cargadas.</p>
       )}
 
-      <ul className="tablon__lista">
+      <ul className="tablon__grilla">
         {publicaciones.map((publicacion) => (
-          <li key={publicacion.id} className="aviso">
-            <div className="aviso__franja" />
-            <div className="aviso__icono">
-              {iconoPorCategoria(publicacion.categoria.nombre)}
-            </div>
-            <div className="aviso__contenido">
-              <div className="aviso__linea-superior">
-                <h2>{publicacion.titulo}</h2>
-                <span className="aviso__precio">
-                  ${publicacion.precio.toLocaleString("es-AR")}
+          <li key={publicacion.id}>
+            <Link to={`/publicaciones/${publicacion.id}`} className="tarjeta">
+              <div
+                className={`tarjeta__imagen ${
+                  publicacion.fotos.length === 0 ? "tarjeta__imagen--vacia" : ""
+                }`}
+              >
+                {publicacion.fotos.length > 0 ? (
+                  <img
+                    src={urlFoto(publicacion.fotos[0].url)}
+                    alt={publicacion.titulo}
+                  />
+                ) : (
+                  iconoPorCategoria(publicacion.categoria.nombre)
+                )}
+                <span className="tarjeta__categoria">
+                  {publicacion.categoria.nombre}
                 </span>
-              </div>
-              <p className="aviso__descripcion">{publicacion.descripcion}</p>
-              <div className="aviso__meta">
-                <span>[ {publicacion.categoria.nombre} ]</span>
-                <span>
+                <span className="tarjeta__cantidad">
                   {publicacion.cantidad}
                   {publicacion.unidad ? ` ${publicacion.unidad}` : ""}
                 </span>
-                <span>Publica: {publicacion.vendedor.nombre}</span>
               </div>
-              <Link
-                to={`/publicaciones/${publicacion.id}`}
-                className="aviso__ver"
-              >
-                Ver publicación
-              </Link>
-            </div>
+              <div className="tarjeta__cuerpo">
+                <span className="tarjeta__precio">
+                  ${publicacion.precio.toLocaleString("es-AR")}
+                </span>
+                <h2 className="tarjeta__titulo">{publicacion.titulo}</h2>
+                <div className="tarjeta__pie">
+                  <span>{publicacion.vendedor.nombre}</span>
+                  <span className="tarjeta__ver">Ver →</span>
+                </div>
+              </div>
+            </Link>
           </li>
         ))}
       </ul>
