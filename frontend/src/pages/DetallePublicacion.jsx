@@ -1,17 +1,28 @@
 import { useEffect, useState } from "react";
-import { useParams, Link } from "react-router-dom";
+import { useParams, Link, useNavigate } from "react-router-dom";
 import apiFetch, { API_URL } from "../services/api";
 import { iconoPorCategoria } from "../components/Iconos";
 import "./DetallePublicacion.css";
 
 const urlFoto = (url) => (url.startsWith("http") ? url : `${API_URL}${url}`);
 
+function normalizarTelefonoAR(telefono) {
+  if (!telefono) return null;
+  let numero = telefono.replace(/\D/g, "");
+  if (numero.startsWith("549")) return numero;
+  if (numero.startsWith("54")) numero = numero.slice(2);
+  if (numero.startsWith("0")) numero = numero.slice(1);
+  numero = numero.replace(/^(\d{2,4})15(\d{6,8})$/, "$1$2");
+  return `549${numero}`;
+}
+
 function DetallePublicacion() {
   const { id } = useParams();
   const [publicacion, setPublicacion] = useState(null);
   const [fotoActiva, setFotoActiva] = useState(0);
   const [error, setError] = useState("");
- 
+  const [usuarioId, setUsuarioId] = useState(null);
+  const navigate = useNavigate();
 
   useEffect(() => {
     async function cargarPublicacion() {
@@ -24,7 +35,25 @@ function DetallePublicacion() {
     }
 
     cargarPublicacion();
+
+    apiFetch("/usuarios/me")
+      .then((usuario) => setUsuarioId(usuario.id))
+      .catch(() => {});
   }, [id]);
+
+  async function eliminarPublicacion() {
+    const confirmado = window.confirm(
+      "¿Seguro que querés eliminar esta publicación? No se puede deshacer.",
+    );
+    if (!confirmado) return;
+
+    try {
+      await apiFetch(`/publicaciones/${id}`, { method: "DELETE" });
+      navigate("/publicaciones");
+    } catch (err) {
+      alert(err.message);
+    }
+  }
 
   if (error) {
     return (
@@ -42,15 +71,6 @@ function DetallePublicacion() {
   const mensajeWhatsapp = encodeURIComponent(
     `Hola! Te escribo por "${publicacion.titulo}" que publicaste en De Obra en Obra.`,
   );
-  function normalizarTelefonoAR(telefono) {
-    if (!telefono) return null;
-    let numero = telefono.replace(/\D/g, "");
-    if (numero.startsWith("549")) return numero;
-    if (numero.startsWith("54")) numero = numero.slice(2);
-    if (numero.startsWith("0")) numero = numero.slice(1);
-    numero = numero.replace(/^(\d{2,4})15(\d{6,8})$/, "$1$2");
-    return `549${numero}`;
-  }
 
   const telefonoVendedor = normalizarTelefonoAR(publicacion.vendedor.telefono);
 
@@ -65,6 +85,7 @@ function DetallePublicacion() {
           {publicacion.fotos.length > 0 ? (
             <>
               <img
+                key={fotoActiva}
                 className="detalle__foto-principal"
                 src={urlFoto(publicacion.fotos[fotoActiva].url)}
                 alt={publicacion.titulo}
@@ -93,20 +114,27 @@ function DetallePublicacion() {
 
         <div className="detalle__info">
           <span className="detalle__categoria">
-            [ {publicacion.categoria.nombre} ]
+            {publicacion.categoria.nombre}
           </span>
           <h1>{publicacion.titulo}</h1>
           <p className="detalle__precio">
             ${publicacion.precio.toLocaleString("es-AR")}
           </p>
-          <p className="detalle__descripcion">{publicacion.descripcion}</p>
 
-          <div className="detalle__meta">
-            <span>
-              Cantidad: {publicacion.cantidad}
-              {publicacion.unidad ? ` ${publicacion.unidad}` : ""}
-            </span>
-            <span>Publica: {publicacion.vendedor.nombre}</span>
+          <div className="detalle__datos">
+            <div className="detalle__dato">
+              <span className="detalle__dato-etiqueta">Cantidad</span>
+              <span className="detalle__dato-valor">
+                {publicacion.cantidad}
+                {publicacion.unidad ? ` ${publicacion.unidad}` : ""}
+              </span>
+            </div>
+            <div className="detalle__dato">
+              <span className="detalle__dato-etiqueta">Publica</span>
+              <span className="detalle__dato-valor">
+                {publicacion.vendedor.nombre}
+              </span>
+            </div>
           </div>
 
           {telefonoVendedor ? (
@@ -123,6 +151,28 @@ function DetallePublicacion() {
               Este vendedor no cargó un teléfono de contacto.
             </p>
           )}
+
+          {usuarioId === publicacion.vendedor.id && (
+            <div className="detalle__duenio">
+              <Link
+                to={`/publicaciones/${publicacion.id}/editar`}
+                className="detalle__editar"
+              >
+                Modificar
+              </Link>
+              <button
+                className="detalle__eliminar"
+                onClick={eliminarPublicacion}
+              >
+                Eliminar
+              </button>
+            </div>
+          )}
+
+          <div className="detalle__seccion">
+            <h2>Descripción</h2>
+            <p className="detalle__descripcion">{publicacion.descripcion}</p>
+          </div>
         </div>
       </div>
     </div>
