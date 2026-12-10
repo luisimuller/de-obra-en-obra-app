@@ -31,8 +31,13 @@ function Mapa() {
     <div className="mapa-pantalla">
       <header className="mapa-pantalla__header">
         <div>
-          <span className="tablon__eyebrow">N.° 04 — Mapa</span>
           <h1>Materiales cerca tuyo</h1>
+          <p className="mapa-pantalla__cantidad">
+            {publicaciones.length}{" "}
+            {publicaciones.length === 1
+              ? "material publicado"
+              : "materiales publicados"}
+          </p>
         </div>
         <p className="mapa-pantalla__nota">
           Cada círculo es una zona aproximada. La dirección exacta se coordina
@@ -42,42 +47,51 @@ function Mapa() {
 
       {error && <p className="mensaje-error">{error}</p>}
 
-      <MapContainer
-        center={CENTRO_SANTA_FE}
-        zoom={12}
-        className="mapa-pantalla__mapa"
-      >
-        <TileLayer
-          attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
-          url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
-        />
-        {publicaciones.map((publicacion) => (
-          <Circle
-            key={publicacion.id}
-            center={[publicacion.latitud, publicacion.longitud]}
-            radius={RADIO_ZONA_METROS}
-            pathOptions={{
-              color: "#d2540e",
-              weight: 2,
-              fillColor: "#d2540e",
-              fillOpacity: 0.2,
-            }}
-          >
-            <Popup>
-              <strong>{publicacion.titulo}</strong>
-              <br />${publicacion.precio.toLocaleString("es-AR")}
-              <br />
-              <Link to={`/publicaciones/${publicacion.id}`}>
-                Ver publicación
-              </Link>
-              <br />
-              <small>
-                Zona aproximada. La dirección se coordina por WhatsApp.
-              </small>
-            </Popup>
-          </Circle>
-        ))}
-      </MapContainer>
+      <div className="mapa-pantalla__caja">
+        <MapContainer
+          center={CENTRO_SANTA_FE}
+          zoom={12}
+          className="mapa-pantalla__mapa"
+        >
+          <TileLayer
+            attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+            url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+          />
+          {publicaciones.map((publicacion) => (
+            <Circle
+              key={publicacion.id}
+              center={[publicacion.latitud, publicacion.longitud]}
+              radius={RADIO_ZONA_METROS}
+              pathOptions={{
+                color: "#d2540e",
+                weight: 2,
+                fillColor: "#d2540e",
+                fillOpacity: 0.2,
+              }}
+            >
+              <Popup>
+                <div className="mapa-popup">
+                  <span className="mapa-popup__categoria">
+                    {publicacion.categoria.nombre}
+                  </span>
+                  <strong className="mapa-popup__titulo">
+                    {publicacion.titulo}
+                  </strong>
+                  <span className="mapa-popup__precio">
+                    ${publicacion.precio.toLocaleString("es-AR")}
+                  </span>
+                  <Link
+                    to={`/publicaciones/${publicacion.id}`}
+                    className="mapa-popup__ver"
+                  >
+                    Ver publicación
+                  </Link>
+                </div>
+              </Popup>
+            </Circle>
+          ))}
+        </MapContainer>
+      </div>
     </div>
   );
 }

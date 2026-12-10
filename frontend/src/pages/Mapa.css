@@ -1,43 +1,124 @@
 .mapa-pantalla {
   display: flex;
   flex-direction: column;
-  height: calc(100dvh - var(--alto-navbar) - 3px);
+  height: calc(100dvh - var(--alto-navbar));
 }
 
 .mapa-pantalla__header {
+  width: 100%;
+  max-width: var(--ancho-pagina);
+  margin: 0 auto;
   display: flex;
   justify-content: space-between;
   align-items: flex-end;
-  border-bottom: 4px solid var(--color-tinta);
-  padding: 1.5rem;
-  gap: 1rem;
+  flex-wrap: wrap;
+  gap: 1rem 1.5rem;
+  padding: 1.5rem 2rem 1rem;
 }
 
 .mapa-pantalla__header h1 {
-  font-size: 1.8rem;
+  font-size: 1.75rem;
+}
+
+.mapa-pantalla__cantidad {
+  margin: 0.15rem 0 0;
+  color: var(--color-tinta-suave);
 }
 
 .mapa-pantalla__nota {
   margin: 0;
-  max-width: 22rem;
-  font-size: 0.82rem;
+  max-width: 28rem;
+  font-size: 0.85rem;
   color: var(--color-tinta-suave);
-  text-align: right;
+  background: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-radius: 999px;
+  padding: 0.5rem 1rem;
+}
+
+.mapa-pantalla__caja {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  max-width: var(--ancho-pagina);
+  margin: 0 auto;
+  padding: 0 2rem 2rem;
 }
 
 .mapa-pantalla__mapa {
-  flex: 1;
+  height: 100%;
   width: 100%;
+  border-radius: var(--radio-tarjeta);
+  border: 1px solid var(--color-borde);
+  z-index: 0;
+}
+
+/* Tarjetita al tocar una zona */
+
+.mapa-pantalla .leaflet-popup-content-wrapper {
+  border-radius: 14px;
+  box-shadow: var(--sombra-flotante);
+}
+
+.mapa-pantalla .leaflet-popup-content {
+  margin: 1rem 1.1rem;
+}
+
+.mapa-popup {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  min-width: 12rem;
+  font-family: var(--fuente-texto);
+}
+
+.mapa-popup__categoria {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--color-secundario);
+}
+
+.mapa-popup__titulo {
+  font-size: 0.95rem;
+  color: var(--color-tinta);
+}
+
+.mapa-popup__precio {
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--color-tinta);
+}
+
+.mapa-pantalla .mapa-popup__ver {
+  margin-top: 0.5rem;
+  text-align: center;
+  background: var(--color-tinta);
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 0.85rem;
+  padding: 0.55rem;
+  border-radius: 8px;
+  text-decoration: none;
+}
+
+.mapa-pantalla .mapa-popup__ver:hover {
+  background: var(--color-secundario);
 }
 
 @media (max-width: 600px) {
   .mapa-pantalla__header {
     padding: 1rem;
   }
+
   .mapa-pantalla__header h1 {
-    font-size: 1.3rem;
+    font-size: 1.35rem;
   }
+
   .mapa-pantalla__nota {
     display: none;
+  }
+
+  .mapa-pantalla__caja {
+    padding: 0 0.75rem 0.75rem;
   }
 }
