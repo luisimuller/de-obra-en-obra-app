@@ -103,6 +103,7 @@ router.post(
 router.get("/", async (req, res) => {
   try {
     const publicaciones = await prisma.publicacion.findMany({
+      where: { estado: "activa" },
       include: {
         vendedor: { select: { id: true, nombre: true, telefono: true } },
         categoria: true,
@@ -129,7 +130,7 @@ router.get("/:id", async (req, res) => {
       },
     });
 
-    if (!publicacion) {
+    if (!publicacion || publicacion.estado !== "activa") {
       return res.status(404).json({ error: "Publicación no encontrada" });
     }
 
@@ -137,6 +138,76 @@ router.get("/:id", async (req, res) => {
   } catch (error) {
     console.error(error);
     res.status(500).json({ error: "Error al obtener la publicación" });
+  }
+});
+
+router.put("/:id", verificarToken, async (req, res) => {
+  try {
+    const id = Number(req.params.id);
+    const publicacion = await prisma.publicacion.findUnique({ where: { id } });
+
+    if (!publicacion || publicacion.estado !== "activa") {
+      return res.status(404).json({ error: "Publicación no encontrada" });
+    }
+
+    if (publicacion.vendedorId !== req.usuario.id) {
+      return res
+        .status(403)
+        .json({ error: "Solo podés modificar tus propias publicaciones" });
+    }
+
+    const { categoriaId, titulo, descripcion, cantidad, unidad, precio } =
+      req.body;
+
+    if (!categoriaId || !titulo || !precio) {
+      return res
+        .status(400)
+        .json({ error: "Categoría, título y precio son obligatorios" });
+    }
+
+    const actualizada = await prisma.publicacion.update({
+      where: { id },
+      data: {
+        categoriaId: Number(categoriaId),
+        titulo,
+        descripcion,
+        cantidad: Number(cantidad),
+        unidad,
+        precio: Number(precio),
+      },
+    });
+
+    res.json(actualizada);
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ error: "Error al modificar la publicación" });
+  }
+});
+
+router.delete("/:id", verificarToken, async (req, res) => {
+  try {
+    const id = Number(req.params.id);
+    const publicacion = await prisma.publicacion.findUnique({ where: { id } });
+
+    if (!publicacion || publicacion.estado === "eliminada") {
+      return res.status(404).json({ error: "Publicación no encontrada" });
+    }
+
+    if (publicacion.vendedorId !== req.usuario.id) {
+      return res
+        .status(403)
+        .json({ error: "Solo podés eliminar tus propias publicaciones" });
+    }
+
+    await prisma.publicacion.update({
+      where: { id },
+      data: { estado: "eliminada" },
+    });
+
+    res.json({ mensaje: "Publicación eliminada" });
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ error: "Error al eliminar la publicación" });
   }
 });
 
