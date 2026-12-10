@@ -13,19 +13,6 @@
   margin-bottom: 2rem;
 }
 
-.tablon__acciones {
-  display: flex;
-  gap: 0.6rem;
-  flex-wrap: wrap;
-}
-
-.tablon__acciones .tablon__nuevo,
-.tablon__acciones button {
-  white-space: nowrap;
-  font-size: 0.9rem;
-  padding: 0.55rem 0.9rem;
-}
-
 .tablon__eyebrow {
   display: block;
   color: var(--color-acento);
@@ -44,29 +31,6 @@
   font-style: italic;
   padding: 2rem 0;
   text-align: center;
-}
-
-.tablon__nuevo {
-  display: inline-flex;
-  align-items: center;
-  border: 2px solid var(--color-tinta);
-  background: var(--color-acento);
-  color: var(--color-superficie);
-  font-weight: 600;
-  padding: 0.6rem 1rem;
-  text-decoration: none;
-}
-
-.tablon__nuevo:hover {
-  background: var(--color-acento-oscuro);
-}
-
-.tablon__nuevo--secundario {
-  background: var(--color-secundario);
-}
-
-.tablon__nuevo--secundario:hover {
-  background: #1f3348;
 }
 
 /* Grilla de tarjetas */
@@ -88,7 +52,9 @@
   border: 2px solid var(--color-tinta);
   color: var(--color-tinta);
   text-decoration: none;
-  transition: transform 0.12s ease, box-shadow 0.12s ease;
+  transition:
+    transform 0.12s ease,
+    box-shadow 0.12s ease;
 }
 
 .tarjeta:hover {
@@ -218,12 +184,6 @@
   }
   .tablon__header h1 {
     font-size: 1.8rem;
-  }
-  .tablon__acciones .tablon__nuevo,
-  .tablon__acciones button {
-    flex: 1 1 calc(50% - 0.3rem);
-    justify-content: center;
-    text-align: center;
   }
   .tablon__grilla {
     grid-template-columns: repeat(2, minmax(0, 1fr));

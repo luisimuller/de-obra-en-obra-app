@@ -1,7 +1,7 @@
 .mapa-pantalla {
   display: flex;
   flex-direction: column;
-  height: 100vh;
+  height: calc(100dvh - var(--alto-navbar) - 3px);
 }
 
 .mapa-pantalla__header {
@@ -17,23 +17,9 @@
   font-size: 1.8rem;
 }
 
-.mapa-pantalla__volver {
-  color: var(--color-secundario);
-  font-weight: 600;
-  text-decoration: none;
-  border-bottom: 2px solid var(--color-secundario);
-}
-
 .mapa-pantalla__mapa {
   flex: 1;
   width: 100%;
-}
-
-.mapa-pantalla {
-  height: 100dvh;
-}
-.mapa-pantalla__volver {
-  white-space: nowrap;
 }
 
 @media (max-width: 600px) {

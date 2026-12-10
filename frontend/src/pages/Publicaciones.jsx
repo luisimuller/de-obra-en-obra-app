@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { iconoPorCategoria } from "../components/Iconos";
 import "./Publicaciones.css";
-import { useNavigate, Link } from "react-router-dom";
+import { Link } from "react-router-dom";
 import apiFetch, { API_URL } from "../services/api";
 
 const urlFoto = (url) => (url.startsWith("http") ? url : `${API_URL}${url}`);
@@ -9,8 +9,6 @@ const urlFoto = (url) => (url.startsWith("http") ? url : `${API_URL}${url}`);
 function Publicaciones() {
   const [publicaciones, setPublicaciones] = useState([]);
   const [error, setError] = useState("");
-  const [alertasSinLeer, setAlertasSinLeer] = useState(0);
-  const navigate = useNavigate();
 
   useEffect(() => {
     async function cargarPublicaciones() {
@@ -23,22 +21,7 @@ function Publicaciones() {
     }
 
     cargarPublicaciones();
-    async function cargarAlertas() {
-      try {
-        const alertas = await apiFetch("/busquedas/alertas");
-        setAlertasSinLeer(alertas.filter((a) => !a.leida).length);
-      } catch (err) {
-        console.error(err);
-      }
-    }
-
-    cargarAlertas();
   }, []);
-
-  function cerrarSesion() {
-    localStorage.removeItem("token");
-    navigate("/login");
-  }
 
   return (
     <div className="tablon">
@@ -46,27 +29,6 @@ function Publicaciones() {
         <div>
           <span className="tablon__eyebrow">N.° 02 — Tablón</span>
           <h1>Materiales disponibles</h1>
-        </div>
-        <div className="tablon__acciones">
-          <Link to="/publicaciones/nueva" className="tablon__nuevo">
-            + Publicar
-          </Link>
-          <Link to="/mapa" className="tablon__nuevo tablon__nuevo--secundario">
-            Ver en mapa
-          </Link>
-          <Link
-            to="/busquedas"
-            className="tablon__nuevo tablon__nuevo--secundario"
-          >
-            Mis búsquedas{alertasSinLeer > 0 ? ` (${alertasSinLeer})` : ""}
-          </Link>
-          <Link
-            to="/perfil"
-            className="tablon__nuevo tablon__nuevo--secundario"
-          >
-            Mi perfil
-          </Link>
-          <button onClick={cerrarSesion}>Cerrar sesión</button>
         </div>
       </header>
       {error && <p className="mensaje-error">{error}</p>}

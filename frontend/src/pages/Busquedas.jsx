@@ -97,9 +97,6 @@ function Busquedas() {
           <span className="busquedas__eyebrow">N.° 04 — Alertas</span>
           <h1>Mis búsquedas</h1>
         </div>
-        <Link to="/publicaciones" className="busquedas__volver">
-          ← Volver al tablón
-        </Link>
       </header>
 
       {error && <p className="mensaje-error">{error}</p>}

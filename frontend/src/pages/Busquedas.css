@@ -30,11 +30,6 @@
   font-size: 2.2rem;
 }
 
-.busquedas__volver {
-  color: var(--color-tinta);
-  font-weight: 700;
-}
-
 .busquedas__tarjeta {
   background: var(--color-superficie);
   border: 3px solid var(--color-tinta);
