@@ -9,18 +9,23 @@ router.post("/login", async (req, res) => {
     const { correo, passwordHash } = req.body;
 
     if (!correo || !passwordHash) {
-      return res.status(400).json({ error: "Correo y contraseña son obligatorios" });
+      return res
+        .status(400)
+        .json({ error: "Correo y contraseña son obligatorios" });
     }
 
     const usuario = await prisma.usuario.findUnique({
-      where: { correo },
+      where: { correo: correo.trim().toLowerCase() },
     });
 
     if (!usuario) {
       return res.status(401).json({ error: "Correo o contraseña incorrectos" });
     }
 
-    const passwordCorrecta = await bcrypt.compare(passwordHash, usuario.passwordHash);
+    const passwordCorrecta = await bcrypt.compare(
+      passwordHash,
+      usuario.passwordHash,
+    );
 
     if (!passwordCorrecta) {
       return res.status(401).json({ error: "Correo o contraseña incorrectos" });
@@ -29,7 +34,7 @@ router.post("/login", async (req, res) => {
     const token = jwt.sign(
       { id: usuario.id, rol: usuario.rol },
       process.env.JWT_SECRET,
-      { expiresIn: "7d" }
+      { expiresIn: "7d" },
     );
 
     res.json({
