@@ -8,6 +8,7 @@ import Registro from "./pages/Registro";
 import Mapa from "./pages/Mapa";
 import Busquedas from "./pages/Busquedas";
 import Perfil from "./pages/Perfil";
+import EditarPublicacion from "./pages/EditarPublicacion";
 
 function App() {
   return (
@@ -36,6 +37,14 @@ function App() {
           element={
             <RutaPrivada>
               <DetallePublicacion />
+            </RutaPrivada>
+          }
+        />
+        <Route
+          path="/publicaciones/:id/editar"
+          element={
+            <RutaPrivada>
+              <EditarPublicacion />
             </RutaPrivada>
           }
         />
