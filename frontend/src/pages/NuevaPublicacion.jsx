@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import apiFetch from "../services/api";
-import geocodificarDireccion from "../services/geocodificar";
+import SelectorUbicacion from "../components/SelectorUbicacion";
 import "./NuevaPublicacion.css";
 
 function NuevaPublicacion() {
@@ -12,7 +12,6 @@ function NuevaPublicacion() {
   const [cantidad, setCantidad] = useState("");
   const [unidad, setUnidad] = useState("");
   const [precio, setPrecio] = useState("");
-  const [direccion, setDireccion] = useState("");
   const [error, setError] = useState("");
   const [cargando, setCargando] = useState(false);
   const navigate = useNavigate();
@@ -33,16 +32,6 @@ function NuevaPublicacion() {
 
     cargarCategorias();
   }, []);
-  async function verificarDireccion() {
-    setError("");
-    try {
-      const resultado = await geocodificarDireccion(direccion);
-      setUbicacion(resultado);
-    } catch (err) {
-      setUbicacion(null);
-      setError(err.message);
-    }
-  }
 
   async function manejarSubmit(evento) {
     evento.preventDefault();
@@ -51,7 +40,7 @@ function NuevaPublicacion() {
 
     try {
       if (!ubicacion) {
-        throw new Error("Verificá la dirección antes de publicar");
+        throw new Error("Ubicá el material en el mapa antes de publicar");
       }
       let categoriaIdFinal = categoriaId;
 
@@ -169,36 +158,8 @@ function NuevaPublicacion() {
           </div>
 
           <div className="campo">
-            <label htmlFor="direccion">Dirección</label>
-            <input
-              id="direccion"
-              type="text"
-              value={direccion}
-              onChange={(e) => {
-                setDireccion(e.target.value);
-                setUbicacion(null);
-              }}
-              placeholder="Ej: Av. San Martín 1234, Santo Tomé, Santa Fe"
-              required
-            />
-            <button
-              type="button"
-              className="boton-verificar"
-              onClick={verificarDireccion}
-              disabled={!direccion.trim()}
-            >
-              Verificar dirección
-            </button>
-            {ubicacion && (
-              <p className="ubicacion-encontrada">
-                Ubicamos: {ubicacion.direccionEncontrada}
-                <br />
-                <small>
-                  ¿No es ahí? Agregá la localidad y la provincia, y volvé a
-                  verificar.
-                </small>
-              </p>
-            )}
+            <label>Ubicación del material</label>
+            <SelectorUbicacion onChange={setUbicacion} />
           </div>
 
           <div className="campo-fila">
