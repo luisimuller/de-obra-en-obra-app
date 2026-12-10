@@ -93,7 +93,7 @@ Código: `backend/services/matching.js` y `backend/utils/distancia.js`.
 | Fotos | Cloudinary |
 | Direcciones y mapas | OpenStreetMap (Nominatim y teselas) |
 
-```
+```text.
 Navegador ──► Vercel (React)  ──►  Render (Express API)  ──►  Neon (PostgreSQL)
                                           │
                                           └──►  Cloudinary (fotos)
