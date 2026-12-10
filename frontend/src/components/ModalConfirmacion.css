@@ -1,0 +1,109 @@
+.modal__fondo {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background: rgba(35, 32, 25, 0.55);
+  animation: modal-fondo 0.2s ease;
+}
+
+.modal {
+  width: 100%;
+  max-width: 26rem;
+  display: flex;
+  background: var(--color-superficie);
+  border: 2px solid var(--color-tinta);
+  box-shadow: 8px 8px 0 var(--color-tinta);
+  animation: modal-entrar 0.22s ease;
+}
+
+.modal__franja {
+  width: 0.55rem;
+  flex-shrink: 0;
+  background: repeating-linear-gradient(
+    -45deg,
+    #b3261e 0,
+    #b3261e 8px,
+    var(--color-tinta) 8px,
+    var(--color-tinta) 16px
+  );
+}
+
+.modal__contenido {
+  flex: 1;
+  padding: 1.5rem 1.5rem 1.4rem;
+}
+
+.modal__contenido h2 {
+  font-size: 1.2rem;
+  text-transform: none;
+  margin-bottom: 0.5rem;
+}
+
+.modal__mensaje {
+  margin: 0 0 1.4rem;
+  color: var(--color-tinta-suave);
+  font-size: 0.95rem;
+}
+
+.modal__acciones {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.6rem;
+}
+
+.modal__acciones button {
+  padding: 0.6rem 1.1rem;
+  font-size: 0.9rem;
+}
+
+.modal__cancelar {
+  background: transparent;
+  color: var(--color-tinta);
+}
+
+.modal__cancelar:hover {
+  background: var(--color-fondo);
+}
+
+.modal__confirmar {
+  background: #b3261e;
+  border-color: var(--color-tinta);
+}
+
+.modal__confirmar:hover {
+  background: #7f1a14;
+}
+
+@keyframes modal-fondo {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes modal-entrar {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (max-width: 480px) {
+  .modal__acciones {
+    flex-direction: column-reverse;
+  }
+
+  .modal__acciones button {
+    width: 100%;
+  }
+}

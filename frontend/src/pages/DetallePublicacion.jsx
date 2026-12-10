@@ -1,7 +1,8 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { useParams, Link, useNavigate } from "react-router-dom";
 import apiFetch, { API_URL } from "../services/api";
 import { iconoPorCategoria } from "../components/Iconos";
+import ModalConfirmacion from "../components/ModalConfirmacion";
 import "./DetallePublicacion.css";
 
 const urlFoto = (url) => (url.startsWith("http") ? url : `${API_URL}${url}`);
@@ -22,6 +23,9 @@ function DetallePublicacion() {
   const [fotoActiva, setFotoActiva] = useState(0);
   const [error, setError] = useState("");
   const [usuarioId, setUsuarioId] = useState(null);
+  const [confirmandoEliminar, setConfirmandoEliminar] = useState(false);
+  const [eliminando, setEliminando] = useState(false);
+  const [errorEliminar, setErrorEliminar] = useState("");
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -42,18 +46,22 @@ function DetallePublicacion() {
   }, [id]);
 
   async function eliminarPublicacion() {
-    const confirmado = window.confirm(
-      "¿Seguro que querés eliminar esta publicación? No se puede deshacer.",
-    );
-    if (!confirmado) return;
+    setErrorEliminar("");
+    setEliminando(true);
 
     try {
       await apiFetch(`/publicaciones/${id}`, { method: "DELETE" });
       navigate("/publicaciones");
     } catch (err) {
-      alert(err.message);
+      setErrorEliminar(err.message);
+      setEliminando(false);
     }
   }
+
+  const cerrarModal = useCallback(() => {
+    setConfirmandoEliminar(false);
+    setErrorEliminar("");
+  }, []);
 
   if (error) {
     return (
@@ -162,7 +170,7 @@ function DetallePublicacion() {
               </Link>
               <button
                 className="detalle__eliminar"
-                onClick={eliminarPublicacion}
+                onClick={() => setConfirmandoEliminar(true)}
               >
                 Eliminar
               </button>
@@ -175,6 +183,18 @@ function DetallePublicacion() {
           </div>
         </div>
       </div>
+
+      <ModalConfirmacion
+        abierto={confirmandoEliminar}
+        titulo="¿Eliminar esta publicación?"
+        mensaje={`"${publicacion.titulo}" va a dejar de aparecer en el tablón y en el mapa. Esta acción no se puede deshacer.`}
+        textoConfirmar="Sí, eliminar"
+        textoCargando="Eliminando..."
+        cargando={eliminando}
+        error={errorEliminar}
+        onConfirmar={eliminarPublicacion}
+        onCancelar={cerrarModal}
+      />
     </div>
   );
 }
