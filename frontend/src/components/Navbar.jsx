@@ -9,7 +9,9 @@ function Navbar() {
 
   useEffect(() => {
     apiFetch("/busquedas/alertas")
-      .then((alertas) => setAlertasSinLeer(alertas.filter((a) => !a.leida).length))
+      .then((alertas) =>
+        setAlertasSinLeer(alertas.filter((a) => !a.leida).length),
+      )
       .catch(() => {});
   }, []);
 
@@ -25,7 +27,18 @@ function Navbar() {
     <nav className="navbar">
       <div className="navbar__fila">
         <Link to="/publicaciones" className="navbar__logo">
-          <span className="navbar__marca" />
+          <span className="navbar__marca" aria-hidden="true">
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="#ffffff"
+              strokeWidth="2.4"
+            >
+              <path d="M3 21h18M5 21V10l7-5 7 5v11M9 21v-6h6v6" />
+            </svg>
+          </span>
           De Obra en Obra
         </Link>
 
@@ -48,7 +61,7 @@ function Navbar() {
         </div>
 
         <Link to="/publicaciones/nueva" className="navbar__publicar">
-          + Publicar
+          Publicar material
         </Link>
         <button className="navbar__salir" onClick={cerrarSesion}>
           Salir

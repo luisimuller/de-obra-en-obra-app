@@ -1,16 +1,28 @@
-@import url("https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;500;600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&display=swap");
 
 :root {
-  --color-fondo: #edeae3;
-  --color-superficie: #f7f5f0;
-  --color-tinta: #232019;
-  --color-tinta-suave: #5c574c;
-  --color-acento: #d2540e;
-  --color-acento-oscuro: #a8420a;
-  --color-secundario: #2e4a63;
-  --color-borde: #c9c2b4;
-  --fuente-display: "Archivo Black", sans-serif;
+  /* Paleta: azul marino como color principal, naranja para las acciones */
+  --color-fondo: #f5f7fa;
+  --color-superficie: #ffffff;
+  --color-tinta: #0f2a44;
+  --color-tinta-suave: #5b6b7c;
+  --color-acento: #ea580c;
+  --color-acento-oscuro: #c2410c;
+  --color-secundario: #2f6ba8;
+  --color-borde: #e1e7ee;
+  --color-borde-campo: #d5dde6;
+  --color-relleno: #edf1f5;
+  --color-peligro: #b42318;
+  --color-whatsapp: #1fa855;
+
+  --fuente-display: "Archivo", sans-serif;
   --fuente-texto: "Archivo", sans-serif;
+
+  --radio: 10px;
+  --radio-tarjeta: 16px;
+  --sombra-suave: 0 8px 24px rgba(15, 42, 68, 0.06);
+  --sombra-flotante: 0 12px 32px rgba(15, 42, 68, 0.14);
+  --ancho-pagina: 74rem;
 }
 
 * {
@@ -23,55 +35,118 @@ body {
   color: var(--color-tinta);
   font-family: var(--fuente-texto);
   line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
 }
 
 h1,
 h2,
 h3 {
   font-family: var(--fuente-display);
-  text-transform: uppercase;
-  letter-spacing: 0.01em;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
   margin: 0;
+}
+
+a {
+  color: var(--color-secundario);
 }
 
 button {
   font-family: var(--fuente-texto);
+  font-size: 0.95rem;
   font-weight: 600;
   cursor: pointer;
-  border: 2px solid var(--color-tinta);
+  border: none;
+  border-radius: var(--radio);
   background: var(--color-acento);
-  color: var(--color-superficie);
-  padding: 0.65rem 1.25rem;
-  transition: background 0.15s ease;
+  color: #ffffff;
+  padding: 0.7rem 1.25rem;
+  transition:
+    background 0.15s ease,
+    box-shadow 0.15s ease;
 }
 
 button:hover {
   background: var(--color-acento-oscuro);
 }
 
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid rgba(47, 107, 168, 0.45);
+  outline-offset: 2px;
+}
+
 button:disabled {
   background: var(--color-borde);
-  border-color: var(--color-borde);
+  color: var(--color-tinta-suave);
   cursor: not-allowed;
-}
-
-input {
-  font-family: var(--fuente-texto);
-  font-size: 1rem;
-  padding: 0.6rem 0.75rem;
-  border: 2px solid var(--color-tinta);
-  background: var(--color-superficie);
-  color: var(--color-tinta);
-}
-
-input:focus {
-  outline: 3px solid var(--color-secundario);
-  outline-offset: 1px;
 }
 
 input,
 select,
 textarea {
+  font-family: var(--fuente-texto);
+  font-size: 1rem;
+  padding: 0.7rem 0.85rem;
+  border: 1px solid var(--color-borde-campo);
+  border-radius: var(--radio);
+  background: var(--color-superficie);
+  color: var(--color-tinta);
   min-width: 0;
   max-width: 100%;
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--color-secundario);
+  box-shadow: 0 0 0 3px rgba(47, 107, 168, 0.18);
+}
+
+input:disabled {
+  background: var(--color-relleno);
+  color: var(--color-tinta-suave);
+}
+
+.mensaje-error {
+  border-radius: var(--radio);
+  background: #fdecea;
+  color: #8a1c13;
+  padding: 0.7rem 0.9rem;
+  font-size: 0.9rem;
+  margin: 0 0 1rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Campos de formulario, compartidos por todas las páginas */
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin-bottom: 1.1rem;
+}
+
+.campo label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--color-tinta);
+}
+
+.campo__ayuda {
+  font-size: 0.82rem;
+  color: var(--color-tinta-suave);
 }
