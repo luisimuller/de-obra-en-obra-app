@@ -4,6 +4,8 @@ const prisma = require("../prisma-client");
 const verificarToken = require("../middleware/auth");
 const multer = require("multer");
 const { generarAlertas } = require("../services/matching");
+const distanciaKm = require("../utils/distancia");
+const { ocultarUbicacionExacta } = require("../utils/privacidad");
 
 const { guardarFoto } = require("../services/almacenamientoFotos");
 
@@ -102,15 +104,57 @@ router.post(
 
 router.get("/", async (req, res) => {
   try {
-    const publicaciones = await prisma.publicacion.findMany({
-      where: { estado: "activa" },
+    // Filtros opcionales: ?categoriaId=3&lat=-31.66&lng=-60.76&radioKm=10
+    const { categoriaId, lat, lng, radioKm } = req.query;
+
+    const where = { estado: "activa" };
+    if (categoriaId) {
+      where.categoriaId = Number(categoriaId);
+    }
+
+    let publicaciones = await prisma.publicacion.findMany({
+      where,
       include: {
         vendedor: { select: { id: true, nombre: true, telefono: true } },
         categoria: true,
         fotos: true,
       },
+      orderBy: { creadoEn: "desc" },
     });
-    res.json(publicaciones);
+
+    const latitud = Number(lat);
+    const longitud = Number(lng);
+    const hayUbicacion =
+      lat !== undefined &&
+      lng !== undefined &&
+      Number.isFinite(latitud) &&
+      Number.isFinite(longitud);
+
+    if (hayUbicacion) {
+      // Calculamos la distancia a cada publicación y ordenamos de la más cercana a la más lejana.
+      publicaciones = publicaciones
+        .map((publicacion) => ({
+          ...publicacion,
+          distanciaKm:
+            Math.round(
+              distanciaKm(
+                latitud,
+                longitud,
+                publicacion.latitud,
+                publicacion.longitud,
+              ) * 10,
+            ) / 10,
+        }))
+        .sort((a, b) => a.distanciaKm - b.distanciaKm);
+
+      const radio = Number(radioKm);
+      if (radioKm && Number.isFinite(radio) && radio > 0) {
+        publicaciones = publicaciones.filter((p) => p.distanciaKm <= radio);
+      }
+    }
+
+    // La distancia se calcula con la ubicación real, pero se devuelve la aproximada.
+    res.json(publicaciones.map(ocultarUbicacionExacta));
   } catch (error) {
     console.error(error);
     res.status(500).json({ error: "Error al obtener publicaciones" });
@@ -134,7 +178,7 @@ router.get("/:id", async (req, res) => {
       return res.status(404).json({ error: "Publicación no encontrada" });
     }
 
-    res.json(publicacion);
+    res.json(ocultarUbicacionExacta(publicacion));
   } catch (error) {
     console.error(error);
     res.status(500).json({ error: "Error al obtener la publicación" });
