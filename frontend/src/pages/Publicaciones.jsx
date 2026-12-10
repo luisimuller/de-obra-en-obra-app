@@ -16,6 +16,20 @@ function formatearDistancia(km) {
   return `${km.toLocaleString("es-AR")} km`;
 }
 
+// "Publicado hoy", "hace 3 días", etc.
+function haceCuanto(fecha) {
+  const dias = Math.floor((Date.now() - new Date(fecha)) / 86400000);
+  if (dias <= 0) return "Publicado hoy";
+  if (dias === 1) return "Publicado ayer";
+  if (dias < 7) return `Publicado hace ${dias} días`;
+  if (dias < 30) {
+    const semanas = Math.floor(dias / 7);
+    return `Publicado hace ${semanas} ${semanas === 1 ? "semana" : "semanas"}`;
+  }
+  const meses = Math.floor(dias / 30);
+  return `Publicado hace ${meses} ${meses === 1 ? "mes" : "meses"}`;
+}
+
 // Recupera los filtros de la última visita (si el navegador lo permite).
 function leerFiltrosGuardados() {
   try {
@@ -200,272 +214,314 @@ function Publicaciones() {
 
   return (
     <div className="tablon">
-      <header className="tablon__header">
-        <div>
-          <span className="tablon__eyebrow">N.° 02 — Tablón</span>
-          <h1>Materiales disponibles</h1>
-        </div>
-      </header>
-
-      <section className="filtros" aria-label="Filtros">
-        <div className="filtros__grupo filtros__grupo--ubicacion">
-          <span className="filtros__etiqueta">Cerca de</span>
-
-          {ubicacion ? (
-            <div className="filtros__ubicacion-activa">
-              <span className="filtros__pin" aria-hidden="true" />
-              <span className="filtros__ubicacion-nombre">
-                {ubicacion.nombre}
-              </span>
-              <button
-                type="button"
-                className="filtros__ajustar"
-                onClick={ajustarUbicacionActual}
-              >
-                Ajustar
-              </button>
-              <button
-                type="button"
-                className="filtros__quitar"
-                onClick={quitarUbicacion}
-                aria-label="Quitar ubicación"
-              >
-                ×
-              </button>
-            </div>
-          ) : (
-            <div className="filtros__ubicacion-opciones">
-              <button
-                type="button"
-                className="filtros__mi-ubicacion"
-                onClick={usarMiUbicacion}
-                disabled={buscandoUbicacion}
-              >
-                <span className="filtros__pin" aria-hidden="true" />
-                {buscandoUbicacion ? "Buscando..." : "Usar mi ubicación"}
-              </button>
-              <span className="filtros__o">o</span>
-              <form className="filtros__direccion" onSubmit={buscarDireccion}>
-                <input
-                  type="text"
-                  placeholder="Ej: Derqui 1930, Santo Tomé, Santa Fe"
-                  value={direccion}
-                  onChange={(e) => setDireccion(e.target.value)}
-                />
-                <button type="submit" disabled={buscandoUbicacion}>
-                  Buscar
-                </button>
-              </form>
-            </div>
-          )}
-        </div>
-
-        <div className="filtros__grupo">
-          <label className="filtros__etiqueta" htmlFor="filtro-radio">
-            Radio
-          </label>
-          <select
-            id="filtro-radio"
-            value={radioKm}
-            onChange={(e) => setRadioKm(Number(e.target.value))}
-            disabled={!ubicacion}
-            title={
-              ubicacion ? "" : "Elegí una ubicación para filtrar por distancia"
-            }
-          >
-            {RADIOS.map((km) => (
-              <option key={km} value={km}>
-                {km} km
-              </option>
-            ))}
-          </select>
-        </div>
-
-        <div className="filtros__grupo">
-          <label className="filtros__etiqueta" htmlFor="filtro-categoria">
-            Categoría
-          </label>
-          <select
-            id="filtro-categoria"
-            value={categoriaId}
-            onChange={(e) => setCategoriaId(e.target.value)}
-          >
-            <option value="">Todas</option>
-            {categorias.map((categoria) => (
-              <option key={categoria.id} value={categoria.id}>
-                {categoria.nombre}
-              </option>
-            ))}
-          </select>
-        </div>
-      </section>
-
-      {opciones.length > 0 && (
-        <div className="opciones-ubicacion">
-          <div className="opciones-ubicacion__cabecera">
-            <span>
-              {opciones.length === 1
-                ? "¿Es esta la ubicación?"
-                : `Encontramos ${opciones.length} lugares. Elegí el correcto:`}
+      <div className="tablon__banda">
+        <div className="tablon__banda-contenido">
+          <header className="tablon__header">
+            <span className="tablon__eyebrow">
+              Materiales de obra, cerca tuyo
             </span>
-            <button
-              type="button"
-              className="opciones-ubicacion__cerrar"
-              onClick={() => setOpciones([])}
-              aria-label="Cerrar opciones"
-            >
-              ×
-            </button>
-          </div>
-          <ul>
-            {opciones.map((opcion) => (
-              <li key={opcion.id}>
+            <h1>Lo que sobra en una obra, falta en otra</h1>
+            <p className="tablon__bajada">
+              Comprá y vendé sobrantes de construcción a vecinos de tu zona.
+            </p>
+          </header>
+
+          <section className="filtros" aria-label="Filtros">
+            <div className="filtros__grupo filtros__grupo--ubicacion">
+              <span className="filtros__etiqueta">Cerca de</span>
+
+              {ubicacion ? (
+                <div className="filtros__ubicacion-activa">
+                  <span className="filtros__pin" aria-hidden="true" />
+                  <span className="filtros__ubicacion-nombre">
+                    {ubicacion.nombre}
+                  </span>
+                  <button
+                    type="button"
+                    className="filtros__ajustar"
+                    onClick={ajustarUbicacionActual}
+                  >
+                    Ajustar
+                  </button>
+                  <button
+                    type="button"
+                    className="filtros__quitar"
+                    onClick={quitarUbicacion}
+                    aria-label="Quitar ubicación"
+                  >
+                    ×
+                  </button>
+                </div>
+              ) : (
+                <div className="filtros__ubicacion-opciones">
+                  <button
+                    type="button"
+                    className="filtros__mi-ubicacion"
+                    onClick={usarMiUbicacion}
+                    disabled={buscandoUbicacion}
+                  >
+                    <span className="filtros__pin" aria-hidden="true" />
+                    {buscandoUbicacion ? "Buscando..." : "Usar mi ubicación"}
+                  </button>
+                  <span className="filtros__o">o</span>
+                  <form
+                    className="filtros__direccion"
+                    onSubmit={buscarDireccion}
+                  >
+                    <input
+                      type="text"
+                      placeholder="Ej: Derqui 1930, Santo Tomé, Santa Fe"
+                      value={direccion}
+                      onChange={(e) => setDireccion(e.target.value)}
+                    />
+                    <button type="submit" disabled={buscandoUbicacion}>
+                      Buscar
+                    </button>
+                  </form>
+                </div>
+              )}
+            </div>
+
+            <div className="filtros__grupo">
+              <label className="filtros__etiqueta" htmlFor="filtro-radio">
+                Radio
+              </label>
+              <select
+                id="filtro-radio"
+                value={radioKm}
+                onChange={(e) => setRadioKm(Number(e.target.value))}
+                disabled={!ubicacion}
+                title={
+                  ubicacion
+                    ? ""
+                    : "Elegí una ubicación para filtrar por distancia"
+                }
+              >
+                {RADIOS.map((km) => (
+                  <option key={km} value={km}>
+                    {km} km
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div className="filtros__grupo">
+              <label className="filtros__etiqueta" htmlFor="filtro-categoria">
+                Categoría
+              </label>
+              <select
+                id="filtro-categoria"
+                value={categoriaId}
+                onChange={(e) => setCategoriaId(e.target.value)}
+              >
+                <option value="">Todas</option>
+                {categorias.map((categoria) => (
+                  <option key={categoria.id} value={categoria.id}>
+                    {categoria.nombre}
+                  </option>
+                ))}
+              </select>
+            </div>
+          </section>
+
+          {opciones.length > 0 && (
+            <div className="opciones-ubicacion">
+              <div className="opciones-ubicacion__cabecera">
+                <span>
+                  {opciones.length === 1
+                    ? "¿Es esta la ubicación?"
+                    : `Encontramos ${opciones.length} lugares. Elegí el correcto:`}
+                </span>
                 <button
                   type="button"
-                  className="opciones-ubicacion__opcion"
-                  onClick={() => elegirOpcion(opcion)}
-                  title={opcion.detalle}
+                  className="opciones-ubicacion__cerrar"
+                  onClick={() => setOpciones([])}
+                  aria-label="Cerrar opciones"
                 >
-                  <span className="filtros__pin" aria-hidden="true" />
-                  <span className="opciones-ubicacion__textos">
-                    <span className="opciones-ubicacion__nombre">
-                      {opcion.nombre}
-                    </span>
-                    <span className="opciones-ubicacion__detalle">
-                      {opcion.detalle}
-                    </span>
-                  </span>
+                  ×
                 </button>
-              </li>
-            ))}
+              </div>
+              <ul>
+                {opciones.map((opcion) => (
+                  <li key={opcion.id}>
+                    <button
+                      type="button"
+                      className="opciones-ubicacion__opcion"
+                      onClick={() => elegirOpcion(opcion)}
+                      title={opcion.detalle}
+                    >
+                      <span className="filtros__pin" aria-hidden="true" />
+                      <span className="opciones-ubicacion__textos">
+                        <span className="opciones-ubicacion__nombre">
+                          {opcion.nombre}
+                        </span>
+                        <span className="opciones-ubicacion__detalle">
+                          {opcion.detalle}
+                        </span>
+                      </span>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+              <p className="opciones-ubicacion__ayuda">
+                Para ver menos opciones, escribí también la provincia: calle y
+                altura, ciudad, provincia. Si no aparece la tuya, elegí la
+                ciudad y ubicá el punto en el mapa.
+              </p>
+            </div>
+          )}
+
+          {ajuste && (
+            <div className="ajuste-ubicacion">
+              <div className="opciones-ubicacion__cabecera">
+                <span>
+                  {ajuste.aviso && <>{ajuste.aviso} </>}
+                  Arrastrá el pin o tocá el mapa donde estás.
+                </span>
+                <button
+                  type="button"
+                  className="opciones-ubicacion__cerrar"
+                  onClick={() => setAjuste(null)}
+                  aria-label="Cerrar mapa"
+                >
+                  ×
+                </button>
+              </div>
+              <MapaPin
+                centro={ajuste.centro}
+                zoom={ajuste.zoom}
+                pin={ajuste.pin}
+                onMover={(posicion) =>
+                  setAjuste((actual) => ({ ...actual, pin: posicion }))
+                }
+                className="ajuste-ubicacion__mapa"
+              />
+              <div className="ajuste-ubicacion__acciones">
+                <button
+                  type="button"
+                  className="ajuste-ubicacion__cancelar"
+                  onClick={() => setAjuste(null)}
+                >
+                  Cancelar
+                </button>
+                <button type="button" onClick={confirmarAjuste}>
+                  Usar esta ubicación
+                </button>
+              </div>
+            </div>
+          )}
+
+          {errorUbicacion && <p className="mensaje-error">{errorUbicacion}</p>}
+
+          <ul className="tablon__confianza">
+            <li>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="4" y="10" width="16" height="11" rx="2" />
+                <path d="M8 10V7a4 4 0 0 1 8 0v3" />
+              </svg>
+              Tu dirección nunca se muestra
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M21 12a8 8 0 0 1-11.8 7L3 21l2-6.2A8 8 0 1 1 21 12Z" />
+              </svg>
+              Coordinás directo por WhatsApp
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M20 6 9 17l-5-5" />
+              </svg>
+              Sin comisiones
+            </li>
           </ul>
-          <p className="opciones-ubicacion__ayuda">
-            Para ver menos opciones, escribí también la provincia: calle y
-            altura, ciudad, provincia. Si no aparece la tuya, elegí la ciudad y
-            ubicá el punto en el mapa.
-          </p>
         </div>
-      )}
-
-      {ajuste && (
-        <div className="ajuste-ubicacion">
-          <div className="opciones-ubicacion__cabecera">
-            <span>
-              {ajuste.aviso && <>{ajuste.aviso} </>}
-              Arrastrá el pin o tocá el mapa donde estás.
-            </span>
-            <button
-              type="button"
-              className="opciones-ubicacion__cerrar"
-              onClick={() => setAjuste(null)}
-              aria-label="Cerrar mapa"
-            >
-              ×
-            </button>
-          </div>
-          <MapaPin
-            centro={ajuste.centro}
-            zoom={ajuste.zoom}
-            pin={ajuste.pin}
-            onMover={(posicion) =>
-              setAjuste((actual) => ({ ...actual, pin: posicion }))
-            }
-            className="ajuste-ubicacion__mapa"
-          />
-          <div className="ajuste-ubicacion__acciones">
-            <button
-              type="button"
-              className="ajuste-ubicacion__cancelar"
-              onClick={() => setAjuste(null)}
-            >
-              Cancelar
-            </button>
-            <button type="button" onClick={confirmarAjuste}>
-              Usar esta ubicación
-            </button>
-          </div>
-        </div>
-      )}
-
-      {errorUbicacion && <p className="mensaje-error">{errorUbicacion}</p>}
-
-      <div className="tablon__resumen">
-        <span>{cargando ? "Buscando materiales..." : resumen}</span>
-        {hayFiltros && (
-          <button
-            type="button"
-            className="tablon__limpiar"
-            onClick={limpiarFiltros}
-          >
-            Limpiar filtros
-          </button>
-        )}
       </div>
 
-      {error && <p className="mensaje-error">{error}</p>}
-
-      {!cargando && !error && publicaciones.length === 0 && (
-        <div className="tablon__vacio">
-          {hayFiltros ? (
-            <>
-              <p>No encontramos materiales con esos filtros.</p>
-              <p>
-                {ubicacion && radioKm < 50
-                  ? "Probá ampliar el radio o cambiar de categoría."
-                  : "Probá con otra categoría o quitando la ubicación."}
-              </p>
-            </>
-          ) : (
-            <p>Todavía no hay publicaciones cargadas.</p>
+      <div className="tablon__contenido">
+        <div className="tablon__resumen">
+          <span>{cargando ? "Buscando materiales..." : resumen}</span>
+          {hayFiltros && (
+            <button
+              type="button"
+              className="tablon__limpiar"
+              onClick={limpiarFiltros}
+            >
+              Limpiar filtros
+            </button>
           )}
         </div>
-      )}
 
-      <ul className="tablon__grilla">
-        {publicaciones.map((publicacion) => (
-          <li key={publicacion.id}>
-            <Link to={`/publicaciones/${publicacion.id}`} className="tarjeta">
-              <div
-                className={`tarjeta__imagen ${
-                  publicacion.fotos.length === 0 ? "tarjeta__imagen--vacia" : ""
-                }`}
-              >
-                {publicacion.fotos.length > 0 ? (
-                  <img
-                    src={urlFoto(publicacion.fotos[0].url)}
-                    alt={publicacion.titulo}
-                  />
-                ) : (
-                  iconoPorCategoria(publicacion.categoria.nombre)
-                )}
-                <span className="tarjeta__categoria">
-                  {publicacion.categoria.nombre}
-                </span>
-                <span className="tarjeta__cantidad">
-                  {publicacion.cantidad}
-                  {publicacion.unidad ? ` ${publicacion.unidad}` : ""}
-                </span>
-              </div>
-              <div className="tarjeta__cuerpo">
-                <span className="tarjeta__precio">
-                  ${publicacion.precio.toLocaleString("es-AR")}
-                </span>
-                <h2 className="tarjeta__titulo">{publicacion.titulo}</h2>
-                <div className="tarjeta__pie">
-                  {publicacion.distanciaKm !== undefined ? (
-                    <span className="tarjeta__distancia">
-                      a {formatearDistancia(publicacion.distanciaKm)}
-                    </span>
+        {error && <p className="mensaje-error">{error}</p>}
+
+        {!cargando && !error && publicaciones.length === 0 && (
+          <div className="tablon__vacio">
+            {hayFiltros ? (
+              <>
+                <p>No encontramos materiales con esos filtros.</p>
+                <p>
+                  {ubicacion && radioKm < 50
+                    ? "Probá ampliar el radio o cambiar de categoría."
+                    : "Probá con otra categoría o quitando la ubicación."}
+                </p>
+              </>
+            ) : (
+              <p>Todavía no hay publicaciones cargadas.</p>
+            )}
+          </div>
+        )}
+
+        <ul className="tablon__grilla">
+          {publicaciones.map((publicacion) => (
+            <li key={publicacion.id}>
+              <Link to={`/publicaciones/${publicacion.id}`} className="tarjeta">
+                <div
+                  className={`tarjeta__imagen ${
+                    publicacion.fotos.length === 0
+                      ? "tarjeta__imagen--vacia"
+                      : ""
+                  }`}
+                >
+                  {publicacion.fotos.length > 0 ? (
+                    <img
+                      src={urlFoto(publicacion.fotos[0].url)}
+                      alt={publicacion.titulo}
+                    />
                   ) : (
-                    <span>{publicacion.vendedor.nombre}</span>
+                    iconoPorCategoria(publicacion.categoria.nombre)
                   )}
-                  <span className="tarjeta__ver">Ver →</span>
+                  <span className="tarjeta__categoria">
+                    {publicacion.categoria.nombre}
+                  </span>
                 </div>
-              </div>
-            </Link>
-          </li>
-        ))}
-      </ul>
+                <div className="tarjeta__cuerpo">
+                  <span className="tarjeta__precio">
+                    ${publicacion.precio.toLocaleString("es-AR")}
+                  </span>
+                  <h2 className="tarjeta__titulo">{publicacion.titulo}</h2>
+                  <span className="tarjeta__cantidad">
+                    {publicacion.cantidad}
+                    {publicacion.unidad ? ` ${publicacion.unidad}` : ""}
+                  </span>
+                  <div className="tarjeta__pie">
+                    {publicacion.distanciaKm !== undefined ? (
+                      <span className="tarjeta__distancia">
+                        a {formatearDistancia(publicacion.distanciaKm)}
+                      </span>
+                    ) : (
+                      <span className="tarjeta__vendedor">
+                        {publicacion.vendedor.nombre}
+                      </span>
+                    )}
+                    <span className="tarjeta__fecha">
+                      {haceCuanto(publicacion.creadoEn)}
+                    </span>
+                  </div>
+                </div>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </div>
     </div>
   );
 }
