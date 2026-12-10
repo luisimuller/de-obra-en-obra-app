@@ -77,7 +77,7 @@ function DetallePublicacion() {
   }
 
   const mensajeWhatsapp = encodeURIComponent(
-    `Hola! Te escribo por "${publicacion.titulo}" que publicaste en De Obra en Obra.`,
+    `Hola! Te escribo por "${publicacion.titulo}" que publicaste en De Obra en Obra. ¿Sigue disponible? ¿Por dónde lo puedo retirar?`,
   );
 
   const telefonoVendedor = normalizarTelefonoAR(publicacion.vendedor.telefono);
@@ -159,6 +159,11 @@ function DetallePublicacion() {
               Este vendedor no cargó un teléfono de contacto.
             </p>
           )}
+
+          <p className="detalle__zona">
+            Se muestra una zona aproximada para cuidar la privacidad de quien
+            publica. La dirección exacta se coordina por WhatsApp.
+          </p>
 
           {usuarioId === publicacion.vendedor.id && (
             <div className="detalle__duenio">

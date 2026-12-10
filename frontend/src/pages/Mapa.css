@@ -17,6 +17,14 @@
   font-size: 1.8rem;
 }
 
+.mapa-pantalla__nota {
+  margin: 0;
+  max-width: 22rem;
+  font-size: 0.82rem;
+  color: var(--color-tinta-suave);
+  text-align: right;
+}
+
 .mapa-pantalla__mapa {
   flex: 1;
   width: 100%;
@@ -28,5 +36,8 @@
   }
   .mapa-pantalla__header h1 {
     font-size: 1.3rem;
+  }
+  .mapa-pantalla__nota {
+    display: none;
   }
 }

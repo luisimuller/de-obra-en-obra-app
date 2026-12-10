@@ -226,6 +226,12 @@
   color: #7f1a14;
 }
 
+.detalle__zona {
+  margin: -0.3rem 0 0;
+  font-size: 0.8rem;
+  color: var(--color-tinta-suave);
+}
+
 /* Descripción */
 
 .detalle__seccion {

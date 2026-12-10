@@ -1,12 +1,14 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { MapContainer, TileLayer, Marker, Popup } from "react-leaflet";
+import { MapContainer, TileLayer, Circle, Popup } from "react-leaflet";
 import "leaflet/dist/leaflet.css";
 import "../components/mapaIconos";
 import apiFetch from "../services/api";
 import "./Mapa.css";
 
 const CENTRO_SANTA_FE = [-31.6333, -60.7];
+// Para cuidar la privacidad, cada publicación se muestra como una zona y no como un punto exacto.
+const RADIO_ZONA_METROS = 400;
 
 function Mapa() {
   const [publicaciones, setPublicaciones] = useState([]);
@@ -32,6 +34,10 @@ function Mapa() {
           <span className="tablon__eyebrow">N.° 04 — Mapa</span>
           <h1>Materiales cerca tuyo</h1>
         </div>
+        <p className="mapa-pantalla__nota">
+          Cada círculo es una zona aproximada. La dirección exacta se coordina
+          por WhatsApp con quien publica.
+        </p>
       </header>
 
       {error && <p className="mensaje-error">{error}</p>}
@@ -46,9 +52,16 @@ function Mapa() {
           url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
         />
         {publicaciones.map((publicacion) => (
-          <Marker
+          <Circle
             key={publicacion.id}
-            position={[publicacion.latitud, publicacion.longitud]}
+            center={[publicacion.latitud, publicacion.longitud]}
+            radius={RADIO_ZONA_METROS}
+            pathOptions={{
+              color: "#d2540e",
+              weight: 2,
+              fillColor: "#d2540e",
+              fillOpacity: 0.2,
+            }}
           >
             <Popup>
               <strong>{publicacion.titulo}</strong>
@@ -57,8 +70,12 @@ function Mapa() {
               <Link to={`/publicaciones/${publicacion.id}`}>
                 Ver publicación
               </Link>
+              <br />
+              <small>
+                Zona aproximada. La dirección se coordina por WhatsApp.
+              </small>
             </Popup>
-          </Marker>
+          </Circle>
         ))}
       </MapContainer>
     </div>
