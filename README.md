@@ -60,7 +60,7 @@ Marketplace geolocalizado de materiales sobrantes de construcción. Quien termin
 
 **Borrado lógico.** Eliminar una publicación cambia su estado a `eliminada` en lugar de borrar la fila. Así no se rompen las fotos, alertas y conversaciones que dependen de ella, y queda registro de lo publicado.
 
-**Búsqueda de direcciones con plan B.** El geocodificador gratuito (OpenStreetMap / Nominatim) no siempre tiene las alturas cargadas en Argentina. Si no encuentra la dirección completa, la app reintenta sin la altura y después solo con la ciudad. En esos casos le pide a la persona que ubique el punto en el mapa, así la precisión final no depende del servicio externo.
+**Búsqueda de direcciones con reintentos.** El geocodificador gratuito (OpenStreetMap / Nominatim) no siempre tiene las alturas cargadas en Argentina. Si no encuentra la dirección completa, la app reintenta sin la altura y después solo con la ciudad. En esos casos le pide a la persona que ubique el punto en el mapa, así la precisión final no depende del servicio externo.
 
 ---
 
